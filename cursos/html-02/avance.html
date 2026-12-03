@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Cripta del Código (avance del curso)</title>
+  <!-- Avance: así se verá esta misma página al terminar el curso de CSS -->
+  <style>
+    body { margin: 0; height: 100vh; display: grid; place-items: center; overflow: hidden;
+      background: radial-gradient(ellipse at 50% 120%, #4a1d0c, #120c18 60%); color: #f3e6c8;
+      font-family: Georgia, serif; text-align: center; }
+    h1 { font-size: 88px; margin: 0; letter-spacing: 4px; text-shadow: 0 0 30px #ff7a1a, 0 6px 0 #000;
+      animation: latir 3s ease-in-out infinite; }
+    p { font-size: 24px; color: #c9b38a; margin: 16px 0 48px; }
+    button { display: block; margin: 14px auto; width: 280px; padding: 16px; font: 700 24px Georgia, serif;
+      color: #f3e6c8; background: #2a1810; border: 2px solid #a8742c; border-radius: 6px; cursor: pointer;
+      transition: transform .2s, box-shadow .2s, background .2s; }
+    button:hover { transform: scale(1.08); background: #4a2612; box-shadow: 0 0 24px #ff7a1a; }
+    .ascua { position: fixed; bottom: -10px; width: 6px; height: 6px; border-radius: 50%; background: #ffb347;
+      box-shadow: 0 0 10px #ff7a1a; animation: subir 6s linear infinite; }
+    @keyframes latir { 50% { text-shadow: 0 0 60px #ff7a1a, 0 6px 0 #000; } }
+    @keyframes subir { to { transform: translateY(-110vh) translateX(40px); opacity: 0; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>La Cripta del Código</h1>
+    <p>Un caballero. Una cripta. Mil formas de morir.</p>
+    <button id="jugar">Jugar</button>
+    <button>Opciones</button>
+  </main>
+  <script>
+    for (let i = 0; i < 30; i++) {
+      const a = document.createElement('div');
+      a.className = 'ascua';
+      a.style.left = Math.random() * 100 + 'vw';
+      a.style.animationDelay = -Math.random() * 6 + 's';
+      a.style.animationDuration = 4 + Math.random() * 4 + 's';
+      document.body.append(a);
+    }
+  </script>
+</body>
+</html>
