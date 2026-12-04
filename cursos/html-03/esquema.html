@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El esquema de la página</title>
+  <!-- Muestra los títulos (h1-h6) de index.html como los "ve" un buscador o un lector de pantalla -->
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-content: center; background: #f6f1e7;
+      font-family: system-ui, sans-serif; color: #1d1d1f; }
+    h1 { font-size: 22px; color: #8a6d3b; letter-spacing: 2px; text-transform: uppercase; margin: 0 0 18px; }
+    .t { display: flex; align-items: center; gap: 14px; margin: 10px 0; font-size: 28px; opacity: 0;
+      animation: entrar .4s forwards; }
+    .n { font: 700 18px ui-monospace, monospace; color: #fff; background: #f26522; border-radius: 6px; padding: 4px 9px; }
+    @keyframes entrar { from { transform: translateX(-20px); } to { opacity: 1; transform: none; } }
+  </style>
+</head>
+<body>
+  <div id="esquema"><h1>Esquema de la página</h1></div>
+  <script>
+    fetch('index.html').then((r) => r.text()).then((html) => {
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      doc.querySelectorAll('h1, h2, h3, h4, h5, h6').forEach((h, i) => {
+        const nivel = Number(h.tagName[1]);
+        const fila = document.createElement('div');
+        fila.className = 't';
+        fila.style.marginLeft = (nivel - 1) * 48 + 'px';
+        fila.style.animationDelay = i * 0.5 + 's';
+        fila.innerHTML = `<span class="n">${h.tagName.toLowerCase()}</span>`;
+        fila.append(h.textContent);
+        document.getElementById('esquema').append(fila);
+      });
+    });
+  </script>
+</body>
+</html>
