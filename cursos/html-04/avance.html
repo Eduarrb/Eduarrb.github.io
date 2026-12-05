@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventario (avance del curso)</title>
+  <!-- Avance: la MISMA lista de HTML, con el CSS que veremos en el curso de CSS -->
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background:
+      radial-gradient(ellipse at 50% 120%, #4a1d0c, #120c18 65%); color: #f3e6c8; font-family: Georgia, serif; }
+    h2 { margin: 0 0 18px; font-size: 40px; letter-spacing: 3px; text-align: center; text-shadow: 0 0 20px #ff7a1a; }
+    ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 260px); gap: 16px; }
+    li { position: relative; padding: 22px 20px 22px 84px; font-size: 24px; background: #2a1810; border: 2px solid #a8742c;
+      border-radius: 10px; box-shadow: inset 0 0 18px #000a; transition: transform .2s, box-shadow .2s; }
+    li::before { content: ""; position: absolute; left: 18px; top: 50%; width: 48px; height: 48px; margin-top: -24px;
+      border-radius: 8px; background: var(--c, #6b6b6b); box-shadow: 0 0 14px var(--c, #6b6b6b); }
+    li:nth-child(1) { --c: #9aa3ad; } li:nth-child(2) { --c: #8b5a2b; } li:nth-child(3) { --c: #d6304a; } li:nth-child(4) { --c: #ffb347; }
+    li:hover { transform: scale(1.06); box-shadow: 0 0 22px #ff7a1a; }
+    li ul { display: block; margin-top: 6px; } li li { padding: 0; font-size: 18px; color: #c9b38a; background: none; border: 0;
+      box-shadow: none; } li li::before { display: none; } li li:hover { transform: none; box-shadow: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <h2>INVENTARIO</h2>
+    <ul>
+      <li>Espada oxidada</li>
+      <li>Escudo de madera</li>
+      <li id="pociones">Pociones
+        <ul>
+          <li>3 de vida</li>
+          <li>1 de maná</li>
+        </ul>
+      </li>
+      <li>Antorcha</li>
+    </ul>
+  </main>
+</body>
+</html>
