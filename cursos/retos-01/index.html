@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reto #1: ¡Golpea al slime!</title>
+  <meta name="description" content="¿Cuántos golpes le das al slime en 10 segundos? Reto de programación con HTML, CSS y JavaScript.">
+  <link rel="icon" href="icono.svg">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      font-family: system-ui, sans-serif; color: #f5ecd7;
+      background: radial-gradient(circle at 50% 35%, #2b2235 0%, #120e18 70%);
+    }
+    main { width: min(92vw, 560px); text-align: center; }
+    h1 { font-size: clamp(1.6rem, 5vw, 2.4rem); margin: 0 0 .2em; letter-spacing: .04em; }
+    .sub { margin: 0 0 1.2em; opacity: .75; }
+    .hud { display: flex; gap: .8rem; justify-content: center; margin-bottom: 1rem; }
+    .hud div {
+      flex: 1; padding: .6rem .4rem; border-radius: 12px;
+      background: #241c2e; border: 2px solid #3b3048;
+    }
+    .hud span { display: block; font-size: 2rem; font-weight: 800; color: #ffd166; }
+    .hud small { text-transform: uppercase; letter-spacing: .12em; font-size: .7rem; opacity: .7; }
+    #slime {
+      position: relative; width: 210px; height: 170px; margin: 1rem auto 1.4rem; display: block;
+      border: none; cursor: pointer; border-radius: 50% 50% 42% 42% / 62% 62% 38% 38%;
+      background: radial-gradient(circle at 35% 30%, #a8f07a, #3fbf4a 55%, #1f8a33);
+      box-shadow: inset -14px -18px 0 rgba(0,0,0,.18), 0 18px 0 -6px rgba(0,0,0,.35);
+    }
+    #slime::before, #slime::after {
+      content: ""; position: absolute; top: 58px; width: 26px; height: 34px;
+      background: #1b1424; border-radius: 50%; box-shadow: inset 6px -6px 0 -2px #fff;
+    }
+    #slime::before { left: 62px; }
+    #slime::after { right: 62px; }
+    #slime:disabled { filter: grayscale(.6) brightness(.7); cursor: default; }
+    #slime.golpe { animation: aplastar .18s ease-out; }
+    @keyframes aplastar {
+      40% { transform: scale(1.18, .78) translateY(18px); }
+      100% { transform: none; }
+    }
+    #empezar {
+      font: inherit; font-weight: 800; font-size: 1.15rem; padding: .8rem 2.2rem;
+      border: none; border-radius: 999px; cursor: pointer; color: #1b1424; background: #ffd166;
+    }
+    #empezar:disabled { opacity: .4; cursor: default; }
+    #mensaje { min-height: 1.6em; font-size: 1.25rem; font-weight: 700; margin: 1rem 0 0; }
+    #mensaje.record { color: #7cf27a; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>¡Golpea al slime!</h1>
+    <p class="sub">¿Cuántos golpes le das en 10 segundos?</p>
+
+    <div class="hud">
+      <div><small>Golpes</small><span id="golpes">0</span></div>
+      <div><small>Tiempo</small><span id="tiempo">10</span></div>
+      <div><small>Récord</small><span id="record">0</span></div>
+    </div>
+
+    <button id="slime" aria-label="Slime" disabled></button>
+    <button id="empezar">Empezar</button>
+    <p id="mensaje">Pulsa Empezar y no pares de hacer clic.</p>
+  </main>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
