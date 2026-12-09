@@ -1,0 +1,28 @@
+/* Estilos del avance: los veremos en el curso de CSS */
+body { margin: 0; color: #f3e6c8; font-family: Georgia, serif; background: #0c070c; }
+header { position: relative; height: 100vh; display: grid; place-content: center; text-align: center; overflow: hidden; }
+header > img.fondo { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover;
+  filter: brightness(.75); animation: acercar 20s ease-in-out infinite alternate; }
+@keyframes acercar { to { transform: scale(1.08); } }
+header::after { content: ""; position: absolute; inset: 0; z-index: 1;
+  background: radial-gradient(ellipse 60% 45% at 50% 50%, #000a, transparent 75%), linear-gradient(#0007, transparent 35%, transparent 70%, #000c); }
+header > * { position: relative; z-index: 2; }
+.logo { margin: 0 auto 10px; filter: drop-shadow(0 0 14px #ff7a1a); }
+h1 { margin: 0; font-size: 60px; letter-spacing: 4px; text-shadow: 0 0 26px #ff7a1a, 0 4px 0 #000; }
+.lema { margin: 8px 0 0; font-style: italic; color: #e3cfa6; font-size: 22px; text-shadow: 0 2px 6px #000; }
+.grupo { display: flex; justify-content: center; gap: 26px; margin-top: 28px; }
+figure { margin: 0; display: grid; justify-items: center; gap: 8px; }
+.grupo img { width: 88px; height: 88px; image-rendering: pixelated; filter: drop-shadow(0 6px 0 #0008);
+  animation: flotar 1.6s ease-in-out infinite; transition: transform .2s, filter .2s; }
+.grupo figure:nth-child(2) img { animation-delay: .2s; }
+.grupo figure:nth-child(3) img { animation-delay: .4s; }
+.grupo figure:nth-child(4) img { animation-delay: .6s; }
+.grupo figure:hover img { transform: scale(1.25); filter: drop-shadow(0 0 16px #ffb347); }
+figcaption { font-size: 16px; color: #e3cfa6; text-shadow: 0 2px 4px #000; }
+@keyframes flotar { 50% { translate: 0 -10px; } }
+nav { display: flex; justify-content: center; gap: 14px; margin-top: 26px; }
+nav a { padding: 10px 22px; color: #f3e6c8; text-decoration: none; font-size: 18px; letter-spacing: 1px;
+  background: #1a0f0acc; border: 2px solid #e0a040; border-radius: 6px; box-shadow: 0 0 0 #ff7a1a; transition: .2s; }
+nav a:hover { background: #3a1d0e; box-shadow: 0 0 18px #ff7a1a; transform: translateY(-2px); }
+/* Cuando una imagen no carga, se ve su alt: lo pintamos como un aviso */
+img:not(.fondo) { font-size: 13px; color: #ff9a8a; }
