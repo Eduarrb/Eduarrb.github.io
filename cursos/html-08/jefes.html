@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jefes vencidos | La Cripta del Código</title>
+  <link rel="icon" href="icono.svg">
+</head>
+<body>
+  <h1>Jefes vencidos</h1>
+
+  <table border="1">
+    <caption>Los jefes de la cripta y su recompensa</caption>
+    <thead>
+      <tr>
+        <!-- rowspan="2": la celda ocupa dos filas hacia abajo -->
+        <th scope="col" rowspan="2">Nivel</th>
+        <th scope="col" rowspan="2">Jefe</th>
+        <!-- colspan="2": la celda ocupa dos columnas hacia la derecha -->
+        <th scope="colgroup" colspan="2">Recompensa</th>
+      </tr>
+      <tr>
+        <th scope="col">Oro</th>
+        <th scope="col">Objeto</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <!-- El nivel 1 tiene dos jefes: su celda baja dos filas -->
+        <th scope="row" rowspan="2">1</th>
+        <td>Rey Slime</td>
+        <td>100</td>
+        <td>Llave de hierro</td>
+      </tr>
+      <tr>
+        <td>Slime Gigante</td>
+        <td>80</td>
+        <td>Poción de vida</td>
+      </tr>
+      <tr>
+        <th scope="row">2</th>
+        <td>Esqueleto Guardián</td>
+        <td>250</td>
+        <td>Escudo de hueso</td>
+      </tr>
+      <tr>
+        <th scope="row">3</th>
+        <td>El Liche del Código</td>
+        <td>500</td>
+        <td>Espada final</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p><a href="index.html">Volver a los récords</a></p>
+</body>
+</html>
