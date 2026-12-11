@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de jugador | La Cripta del Código</title>
+  <meta name="description" content="El registro de jugador de La Cripta del Código, hecho con formularios de HTML.">
+  <link rel="icon" href="icono.svg">
+</head>
+<body>
+  <img src="img/logo.svg" alt="Escudo de La Cripta del Código con una espada" width="60" height="70">
+  <h1>Registro de jugador</h1>
+  <p>Crea tu personaje para entrar a la cripta.</p>
+
+  <!-- action: a dónde van los datos · method: cómo viajan -->
+  <form action="bienvenida.html" method="get">
+    <p>
+      <!-- for del label = id del input: así quedan conectados -->
+      <label for="nombre">Nombre de jugador</label><br>
+      <input type="text" id="nombre" name="nombre">
+    </p>
+    <p>
+      <label for="correo">Correo</label><br>
+      <input type="email" id="correo" name="correo">
+    </p>
+    <p>
+      <label for="clave">Contraseña</label><br>
+      <input type="password" id="clave" name="clave">
+    </p>
+    <p>
+      <label for="edad">Edad</label><br>
+      <input type="number" id="edad" name="edad">
+    </p>
+    <p>
+      <label for="lema">Tu grito de batalla</label><br>
+      <!-- placeholder: una pista que desaparece al escribir (no reemplaza al label) -->
+      <input type="text" id="lema" name="lema" placeholder="Ej.: ¡Por la cripta!">
+    </p>
+    <button type="submit">Crear personaje</button>
+  </form>
+</body>
+</html>

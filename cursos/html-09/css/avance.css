@@ -1,0 +1,21 @@
+/* Estilos del avance: los veremos en el curso de CSS */
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; color: #f3e6c8; font-family: Georgia, serif;
+  background: #0c070c; overflow: hidden; }
+.fondo { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.35) blur(3px); transform: scale(1.05); }
+main { position: relative; display: flex; align-items: center; gap: 36px; }
+.heroe { width: 150px; height: 150px; image-rendering: pixelated; filter: drop-shadow(0 8px 0 #0008) drop-shadow(0 0 22px #ff7a1a88);
+  animation: flotar 1.8s ease-in-out infinite; }
+@keyframes flotar { 50% { translate: 0 -12px; } }
+form { width: 440px; padding: 26px 32px 30px; display: grid; gap: 6px; background: #140c0cee; border: 2px solid #e0a040;
+  border-radius: 10px; box-shadow: 0 0 40px #ff7a1a44, 0 20px 40px #000a; }
+h1 { margin: 0 0 8px; font-size: 30px; letter-spacing: 3px; text-align: center; text-shadow: 0 0 20px #ff7a1a, 0 3px 0 #000; }
+label { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #e0a040; margin-top: 6px; }
+input { font: 18px Georgia, serif; color: #f3e6c8; background: #0c0707; border: 1px solid #6b4a2a; border-radius: 6px;
+  padding: 8px 12px; outline: none; transition: border-color .2s, box-shadow .2s; }
+input:focus { border-color: #ffb347; box-shadow: 0 0 0 3px #ff7a1a44; }
+input::placeholder { color: #8a7458; font-style: italic; }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.dos > div { display: grid; gap: 6px; }
+button { margin-top: 16px; font: bold 18px Georgia, serif; letter-spacing: 1px; color: #1a0f0a; background: linear-gradient(#ffcf6b, #e0a040);
+  border: 0; border-radius: 6px; padding: 12px; cursor: pointer; box-shadow: 0 4px 0 #8a5a1a; transition: transform .15s, box-shadow .15s; }
+button:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #8a5a1a, 0 0 20px #ff7a1a88; }

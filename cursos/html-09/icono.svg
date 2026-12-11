@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Lápida de La Cripta del Código -->
+  <rect width="64" height="64" rx="12" fill="#120c18"/>
+  <path d="M16 56V28a16 16 0 0 1 32 0v28z" fill="#5b5566" stroke="#f3e6c8" stroke-width="3"/>
+  <path d="M32 26v18M25 32h14" stroke="#ff7a1a" stroke-width="5" stroke-linecap="round"/>
+</svg>

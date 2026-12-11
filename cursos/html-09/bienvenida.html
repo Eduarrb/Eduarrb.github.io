@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bienvenida | La Cripta del Código</title>
+  <link rel="icon" href="icono.svg">
+</head>
+<body>
+  <h1>¡Bienvenido a la cripta, <span id="jugador">jugador</span>!</h1>
+  <p>Tus datos llegaron en la dirección de esta página, como nombre=valor:</p>
+  <ul id="datos"></ul>
+  <p>¿Viste la contraseña? Con method="get" todo viaja en la dirección, a la vista.
+     Para datos privados se usa method="post", que necesita un servidor.</p>
+  <p><a href="index.html">Volver al registro</a></p>
+
+  <!-- Este pedacito de JavaScript solo lee los datos de la dirección (lo veremos en el curso de JavaScript) -->
+  <script>
+    const datos = new URLSearchParams(location.search);
+    if (datos.get('nombre')) document.getElementById('jugador').textContent = datos.get('nombre');
+    for (const [nombre, valor] of datos) {
+      const li = document.createElement('li');
+      const n = document.createElement('code'), v = document.createElement('strong');
+      n.textContent = nombre;
+      v.textContent = valor || '(vacío)';
+      li.append(n, ' = ', v);
+      document.getElementById('datos').append(li);
+    }
+  </script>
+</body>
+</html>
