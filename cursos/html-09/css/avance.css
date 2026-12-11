@@ -11,10 +11,11 @@ form { width: 440px; padding: 26px 32px 30px; display: grid; gap: 6px; backgroun
 h1 { margin: 0 0 8px; font-size: 30px; letter-spacing: 3px; text-align: center; text-shadow: 0 0 20px #ff7a1a, 0 3px 0 #000; }
 label { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #e0a040; margin-top: 6px; }
 input { font: 18px Georgia, serif; color: #f3e6c8; background: #0c0707; border: 1px solid #6b4a2a; border-radius: 6px;
-  padding: 8px 12px; outline: none; transition: border-color .2s, box-shadow .2s; }
+  padding: 8px 12px; outline: none; transition: border-color .2s, box-shadow .2s;
+  box-sizing: border-box; width: 100%; min-width: 0; }
 input:focus { border-color: #ffb347; box-shadow: 0 0 0 3px #ff7a1a44; }
 input::placeholder { color: #8a7458; font-style: italic; }
-.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.dos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
 .dos > div { display: grid; gap: 6px; }
 button { margin-top: 16px; font: bold 18px Georgia, serif; letter-spacing: 1px; color: #1a0f0a; background: linear-gradient(#ffcf6b, #e0a040);
   border: 0; border-radius: 6px; padding: 12px; cursor: pointer; box-shadow: 0 4px 0 #8a5a1a; transition: transform .15s, box-shadow .15s; }
