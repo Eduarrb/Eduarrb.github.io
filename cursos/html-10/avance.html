@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elige tu clase (avance del curso)</title>
+  <link rel="icon" href="icono.svg">
+  <!-- Avance: el MISMO formulario, con el CSS que veremos en el curso de CSS -->
+  <link rel="stylesheet" href="css/avance.css">
+</head>
+<body>
+  <img class="fondo" src="img/portada.webp" alt="" width="1280" height="720">
+  <form action="personaje.html" method="get">
+    <h1>ELIGE TU CLASE</h1>
+    <fieldset class="clases">
+      <legend>Clase</legend>
+      <input type="radio" id="guerrero" name="clase" value="guerrero" checked>
+      <label for="guerrero"><span>🛡️</span>Guerrero<small>Fuerza 9 · Magia 2</small></label>
+      <input type="radio" id="mago" name="clase" value="mago">
+      <label for="mago"><span>🔮</span>Mago<small>Fuerza 3 · Magia 9</small></label>
+      <input type="radio" id="arquero" name="clase" value="arquero">
+      <label for="arquero"><span>🏹</span>Arquero<small>Fuerza 6 · Magia 4</small></label>
+    </fieldset>
+    <div class="fila">
+      <fieldset class="habilidades">
+        <legend>Habilidades extra</legend>
+        <input type="checkbox" id="vision" name="habilidad" value="vision">
+        <label for="vision">Visión nocturna</label>
+        <input type="checkbox" id="salto" name="habilidad" value="salto">
+        <label for="salto">Doble salto</label>
+        <input type="checkbox" id="pociones" name="habilidad" value="pociones">
+        <label for="pociones">Pociones extra</label>
+      </fieldset>
+      <div class="arma">
+        <label for="arma">Arma inicial</label>
+        <select id="arma" name="arma">
+          <option value="espada">⚔️ Espada</option>
+          <option value="baculo">🪄 Báculo</option>
+          <option value="arco">🏹 Arco</option>
+          <option value="daga">🗡️ Daga</option>
+        </select>
+        <button type="submit">Entrar a la cripta</button>
+      </div>
+    </div>
+  </form>
+</body>
+</html>

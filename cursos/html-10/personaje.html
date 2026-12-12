@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tu personaje | La Cripta del Código</title>
+  <link rel="icon" href="icono.svg">
+</head>
+<body>
+  <h1>Tu personaje está listo</h1>
+  <p>Esto llegó en la dirección de la página, como nombre=valor:</p>
+  <ul id="datos"></ul>
+  <p>El radio manda un solo valor. Los checkbox mandan uno por cada casilla marcada, todos con el mismo name.
+     Y las casillas sin marcar no se envían.</p>
+  <p><a href="index.html">Volver a elegir</a></p>
+
+  <!-- Este pedacito de JavaScript solo lee los datos de la dirección (lo veremos en el curso de JavaScript) -->
+  <script>
+    const datos = new URLSearchParams(location.search);
+    for (const [nombre, valor] of datos) {
+      const li = document.createElement('li');
+      const n = document.createElement('code'), v = document.createElement('strong');
+      n.textContent = nombre;
+      v.textContent = valor || '(vacío)';
+      li.append(n, ' = ', v);
+      document.getElementById('datos').append(li);
+    }
+    if (!datos.getAll('habilidad').length) {
+      const li = document.createElement('li');
+      li.textContent = 'habilidad: ninguna marcada, por eso no llegó';
+      document.getElementById('datos').append(li);
+    }
+  </script>
+</body>
+</html>

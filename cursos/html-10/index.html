@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elige tu clase | La Cripta del Código</title>
+  <meta name="description" content="Elige la clase de tu personaje en La Cripta del Código: formularios de HTML con radio, checkbox y select.">
+  <link rel="icon" href="icono.svg">
+</head>
+<body>
+  <img src="img/logo.svg" alt="Escudo de La Cripta del Código con una espada" width="60" height="70">
+  <h1>Elige tu clase</h1>
+  <p>Antes de bajar a la cripta, prepara a tu personaje.</p>
+
+  <form action="personaje.html" method="get">
+    <!-- fieldset agrupa opciones relacionadas; legend es el título del grupo -->
+    <fieldset>
+      <legend>Clase</legend>
+      <!-- radio: el mismo name une el grupo, y solo se puede marcar uno -->
+      <input type="radio" id="guerrero" name="clase" value="guerrero" checked>
+      <label for="guerrero">Guerrero</label><br>
+      <input type="radio" id="mago" name="clase" value="mago">
+      <label for="mago">Mago</label><br>
+      <input type="radio" id="arquero" name="clase" value="arquero">
+      <label for="arquero">Arquero</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Habilidades extra</legend>
+      <!-- checkbox: cada casilla se marca por su cuenta; se envían todas las marcadas -->
+      <input type="checkbox" id="vision" name="habilidad" value="vision">
+      <label for="vision">Visión nocturna</label><br>
+      <input type="checkbox" id="salto" name="habilidad" value="salto">
+      <label for="salto">Doble salto</label><br>
+      <input type="checkbox" id="pociones" name="habilidad" value="pociones">
+      <label for="pociones">Pociones extra</label>
+    </fieldset>
+
+    <p>
+      <label for="arma">Arma inicial</label><br>
+      <!-- select: una lista desplegable; se envía el value de la opción elegida -->
+      <select id="arma" name="arma">
+        <option value="espada">Espada</option>
+        <option value="baculo">Báculo</option>
+        <option value="arco">Arco</option>
+        <option value="daga">Daga</option>
+      </select>
+    </p>
+
+    <button type="submit">Entrar a la cripta</button>
+  </form>
+</body>
+</html>
