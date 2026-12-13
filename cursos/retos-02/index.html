@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reto #2: Piedra, papel o tijera</title>
+  <meta name="description" content="¿Le ganas al esqueleto de la cripta? Piedra, papel o tijera contra la computadora, con HTML, CSS y JavaScript.">
+  <link rel="icon" href="icono.svg">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      font-family: system-ui, sans-serif; color: #f5ecd7;
+      background: radial-gradient(circle at 50% 35%, #2b2235 0%, #120e18 70%);
+    }
+    main { width: min(92vw, 600px); text-align: center; padding: 1rem 0; }
+    h1 { font-size: clamp(1.6rem, 5vw, 2.4rem); margin: 0 0 .2em; letter-spacing: .04em; }
+    .sub { margin: 0 0 1.1em; opacity: .75; }
+    .marcador { display: flex; gap: .8rem; justify-content: center; margin-bottom: 1rem; }
+    .marcador div {
+      flex: 1; padding: .6rem .4rem; border-radius: 12px;
+      background: #241c2e; border: 2px solid #3b3048;
+    }
+    .marcador span { display: block; font-size: 2rem; font-weight: 800; color: #ffd166; }
+    .marcador small { text-transform: uppercase; letter-spacing: .12em; font-size: .7rem; opacity: .7; }
+    .arena {
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: .6rem;
+      margin: 0 0 1rem;
+    }
+    .lado small { display: block; text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; opacity: .7; margin-bottom: .4rem; }
+    .mano {
+      display: grid; place-items: center; height: 130px; font-size: 4.6rem; border-radius: 18px;
+      background: #1c1624; border: 2px dashed #3b3048;
+    }
+    .vs { font-weight: 900; font-size: 1.3rem; color: #ff7b7b; }
+    .mano span { display: inline-block; }
+    .mano.sale span { animation: sacudir .45s ease-out; }
+    @keyframes sacudir {
+      0% { transform: translateY(0) scale(.6); opacity: .2; }
+      60% { transform: translateY(-10px) scale(1.12); opacity: 1; }
+      100% { transform: none; }
+    }
+    .opciones { display: flex; gap: .7rem; justify-content: center; }
+    .opciones button {
+      flex: 1; font: inherit; font-weight: 800; padding: .7rem .4rem; cursor: pointer; color: #1b1424;
+      border: none; border-radius: 16px; background: #ffd166; box-shadow: 0 5px 0 #b8862b;
+    }
+    .opciones button span { display: block; font-size: 2.2rem; line-height: 1.2; }
+    .opciones button:hover:not(:disabled) { transform: translateY(-3px); }
+    .opciones button:disabled { opacity: .35; cursor: default; }
+    #mensaje { min-height: 1.6em; font-size: 1.25rem; font-weight: 700; margin: 1rem 0 .6rem; }
+    #mensaje.tu { color: #7cf27a; }
+    #mensaje.pc { color: #ff7b7b; }
+    #mensaje.empate { color: #9fc5ff; }
+    #otra {
+      font: inherit; font-weight: 800; font-size: 1.05rem; padding: .7rem 2rem;
+      border: 2px solid #ffd166; border-radius: 999px; cursor: pointer; color: #ffd166; background: none;
+    }
+    #otra[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Piedra, papel o tijera</h1>
+    <p class="sub">Contra el esqueleto de la cripta. Gana quien llegue a 3.</p>
+
+    <div class="marcador">
+      <div><small>Tú</small><span id="puntos-tu">0</span></div>
+      <div><small>Empates</small><span id="empates">0</span></div>
+      <div><small>Esqueleto</small><span id="puntos-pc">0</span></div>
+    </div>
+
+    <div class="arena">
+      <div class="lado"><small>Tú</small><div id="tu-mano" class="mano"><span>❔</span></div></div>
+      <div class="vs">VS</div>
+      <div class="lado"><small>Esqueleto 💀</small><div id="pc-mano" class="mano"><span>❔</span></div></div>
+    </div>
+
+    <div class="opciones">
+      <button data-eleccion="piedra"><span>✊</span>Piedra</button>
+      <button data-eleccion="papel"><span>✋</span>Papel</button>
+      <button data-eleccion="tijera"><span>✌️</span>Tijera</button>
+    </div>
+
+    <p id="mensaje">Elige: piedra, papel o tijera.</p>
+    <button id="otra" hidden>Otra partida</button>
+  </main>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
