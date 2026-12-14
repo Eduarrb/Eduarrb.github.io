@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crea tu jugador | La Cripta del Código</title>
+  <meta name="description" content="Crea tu jugador en La Cripta del Código: validación de formularios con HTML, sin JavaScript (required, minlength, pattern, min y max).">
+  <link rel="icon" href="icono.svg">
+</head>
+<body>
+  <img src="img/logo.svg" alt="Escudo de La Cripta del Código con una espada" width="60" height="70">
+  <h1>Crea tu jugador</h1>
+  <p>El formulario se revisa solo: si algo está mal, no te deja entrar.</p>
+
+  <form action="jugador.html" method="get">
+    <p>
+      <label for="nombre">Nombre de jugador</label><br>
+      <!-- required: obligatorio · minlength/maxlength: largo · pattern: solo esos caracteres -->
+      <input type="text" id="nombre" name="nombre"
+             required minlength="3" maxlength="12"
+             pattern="[A-Za-z0-9_]+"
+             title="Solo letras, números y guion bajo, sin espacios">
+    </p>
+    <p>
+      <label for="correo">Correo</label><br>
+      <!-- type="email": tiene que tener la forma de un correo -->
+      <input type="email" id="correo" name="correo" required>
+    </p>
+    <p>
+      <label for="edad">Edad</label><br>
+      <!-- min y max: el número tiene que estar en ese rango -->
+      <input type="number" id="edad" name="edad" required min="8" max="99">
+    </p>
+    <button type="submit">Crear jugador</button>
+  </form>
+</body>
+</html>

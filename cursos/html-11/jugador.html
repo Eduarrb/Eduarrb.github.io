@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jugador creado | La Cripta del Código</title>
+  <link rel="icon" href="icono.svg">
+</head>
+<body>
+  <h1>¡Jugador creado!</h1>
+  <p>El formulario solo se envió cuando todo estuvo bien. Esto llegó en la dirección:</p>
+  <ul id="datos"></ul>
+  <p>Ojo: la validación del navegador ayuda al jugador, pero no protege nada. El servidor siempre debe revisar otra vez.</p>
+  <p><a href="index.html">Crear otro jugador</a></p>
+
+  <!-- Este pedacito de JavaScript solo lee los datos de la dirección (lo veremos en el curso de JavaScript) -->
+  <script>
+    for (const [nombre, valor] of new URLSearchParams(location.search)) {
+      const li = document.createElement('li');
+      const n = document.createElement('code'), v = document.createElement('strong');
+      n.textContent = nombre;
+      v.textContent = valor || '(vacío)';
+      li.append(n, ' = ', v);
+      document.getElementById('datos').append(li);
+    }
+  </script>
+</body>
+</html>

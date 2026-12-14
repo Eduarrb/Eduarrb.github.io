@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crea tu jugador (avance del curso)</title>
+  <link rel="icon" href="icono.svg">
+  <!-- Avance: el MISMO formulario, con el CSS que veremos en el curso de CSS -->
+  <link rel="stylesheet" href="css/avance.css">
+</head>
+<body>
+  <img class="fondo" src="img/portada.webp" alt="" width="1280" height="720">
+  <form action="jugador.html" method="get">
+    <h1>CREA TU JUGADOR</h1>
+    <div class="campo">
+      <label for="nombre">Nombre de jugador</label>
+      <input type="text" id="nombre" name="nombre"
+             required minlength="3" maxlength="12"
+             pattern="[A-Za-z0-9_]+"
+             title="Solo letras, números y guion bajo, sin espacios"
+             placeholder="Eduardo_99">
+      <small>De 3 a 12: letras, números o _</small>
+    </div>
+    <div class="campo">
+      <label for="correo">Correo</label>
+      <input type="email" id="correo" name="correo" required placeholder="tu@correo.com">
+      <small>Con la forma nombre@dominio</small>
+    </div>
+    <div class="campo">
+      <label for="edad">Edad</label>
+      <input type="number" id="edad" name="edad" required min="8" max="99" placeholder="8 a 99">
+      <small>De 8 a 99 años</small>
+    </div>
+    <button type="submit">Crear jugador</button>
+  </form>
+</body>
+</html>
