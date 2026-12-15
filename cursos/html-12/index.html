@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wiki | La Cripta del Código</title>
+  <meta name="description" content="La wiki de La Cripta del Código, ordenada con HTML semántico: header, nav, main, article, section, aside y footer.">
+  <link rel="icon" href="icono.svg">
+</head>
+<body>
+  <!-- header: la cabecera del sitio (logo, título y menú) -->
+  <header>
+    <img src="img/logo.svg" alt="Escudo de La Cripta del Código" width="48" height="56">
+    <h1>Wiki de La Cripta del Código</h1>
+    <!-- nav: los enlaces principales para moverse por el sitio -->
+    <nav>
+      <ul>
+        <li><a href="#guardian">Enemigos</a></li>
+        <li><a href="#consejo">Consejos</a></li>
+        <li><a href="#pie">Créditos</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- main: el contenido principal de ESTA página (solo uno) -->
+  <main>
+    <!-- article: un contenido completo, que tendría sentido por sí solo -->
+    <article id="guardian">
+      <h2>El Guardián del Bug</h2>
+      <p>El jefe final de la cripta. Nadie lo ha visto dos veces igual: cada vez que lo derrotas, vuelve con un error nuevo.</p>
+
+      <!-- section: una parte del artículo, con su propio título -->
+      <section>
+        <h3>Cómo derrotarlo</h3>
+        <p>Cierra todas tus etiquetas antes de entrar. Cada etiqueta abierta le devuelve un punto de vida.</p>
+      </section>
+
+      <section>
+        <h3>Recompensa</h3>
+        <p>La Espada del Código Limpio y 500 monedas de oro.</p>
+      </section>
+    </article>
+
+    <!-- aside: contenido relacionado, pero aparte del tema principal -->
+    <aside id="consejo">
+      <h2>¿Sabías que...?</h2>
+      <p>El Guardián nació de una etiqueta div que nadie cerró.</p>
+    </aside>
+  </main>
+
+  <!-- footer: el pie de la página (créditos, contacto, derechos) -->
+  <footer id="pie">
+    <p>Wiki hecha por la comunidad de La Cripta del Código · 2026</p>
+  </footer>
+</body>
+</html>

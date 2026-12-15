@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wiki (avance del curso)</title>
+  <meta name="description" content="La wiki de La Cripta del Código, ordenada con HTML semántico: header, nav, main, article, section, aside y footer.">
+  <link rel="icon" href="icono.svg">
+  <!-- Avance: la MISMA wiki, con el CSS que veremos en el curso de CSS -->
+  <link rel="stylesheet" href="css/avance.css">
+</head>
+<body>
+  <header>
+    <img src="img/logo.svg" alt="Escudo de La Cripta del Código" width="48" height="56">
+    <h1>Wiki de La Cripta del Código</h1>
+    <nav>
+      <ul>
+        <li><a href="#guardian">Enemigos</a></li>
+        <li><a href="#consejo">Consejos</a></li>
+        <li><a href="#pie">Créditos</a></li>
+      </ul>
+    </nav>
+    <!-- Rayos X: una casilla que, con CSS, dibuja el nombre de cada etiqueta semántica -->
+    <label class="rayos"><input type="checkbox" id="rayos"> Rayos X</label>
+  </header>
+
+  <main>
+    <article id="guardian">
+      <h2>El Guardián del Bug</h2>
+      <img class="sprite" src="img/esqueleto.png" alt="El Guardián del Bug, un esqueleto con armadura" width="96" height="96">
+      <p>El jefe final de la cripta. Nadie lo ha visto dos veces igual: cada vez que lo derrotas, vuelve con un error nuevo.</p>
+
+      <section>
+        <h3>Cómo derrotarlo</h3>
+        <p>Cierra todas tus etiquetas antes de entrar. Cada etiqueta abierta le devuelve un punto de vida.</p>
+      </section>
+
+      <section>
+        <h3>Recompensa</h3>
+        <p>La Espada del Código Limpio y 500 monedas de oro.</p>
+      </section>
+    </article>
+
+    <aside id="consejo">
+      <h2>¿Sabías que...?</h2>
+      <p>El Guardián nació de una etiqueta div que nadie cerró.</p>
+    </aside>
+  </main>
+
+  <footer id="pie">
+    <p>Wiki hecha por la comunidad de La Cripta del Código · 2026</p>
+  </footer>
+</body>
+</html>

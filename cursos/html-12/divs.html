@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wiki con puros div | La Cripta del Código</title>
+  <link rel="icon" href="icono.svg">
+</head>
+<body>
+  <!-- La MISMA wiki, pero todo con div: se ve igual, y el navegador no sabe qué es cada parte -->
+  <div class="cabecera">
+    <img src="img/logo.svg" alt="Escudo de La Cripta del Código" width="48" height="56">
+    <h1>Wiki de La Cripta del Código</h1>
+    <div class="menu">
+      <ul>
+        <li><a href="#guardian">Enemigos</a></li>
+        <li><a href="#consejo">Consejos</a></li>
+        <li><a href="#pie">Créditos</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="contenido">
+    <div id="guardian">
+      <h2>El Guardián del Bug</h2>
+      <p>El jefe final de la cripta. Nadie lo ha visto dos veces igual: cada vez que lo derrotas, vuelve con un error nuevo.</p>
+      <div>
+        <h3>Cómo derrotarlo</h3>
+        <p>Cierra todas tus etiquetas antes de entrar. Cada etiqueta abierta le devuelve un punto de vida.</p>
+      </div>
+      <div>
+        <h3>Recompensa</h3>
+        <p>La Espada del Código Limpio y 500 monedas de oro.</p>
+      </div>
+    </div>
+    <div id="consejo">
+      <h2>¿Sabías que...?</h2>
+      <p>El Guardián nació de una etiqueta div que nadie cerró.</p>
+    </div>
+  </div>
+
+  <div class="pie" id="pie">
+    <p>Wiki hecha por la comunidad de La Cripta del Código · 2026</p>
+  </div>
+</body>
+</html>

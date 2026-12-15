@@ -1,0 +1,48 @@
+/* Estilos del avance: los veremos en el curso de CSS */
+body { margin: 0; min-height: 100vh; color: #f3e6c8; font-family: Georgia, serif; background: #0c070c;
+  background-image: linear-gradient(#0c070cdd, #0c070cee), url(../img/portada.webp); background-size: cover;
+  display: grid; grid-template-rows: auto 1fr auto; gap: 18px; padding: 18px; box-sizing: border-box; }
+header { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 12px 18px; background: #140c0cee;
+  border: 2px solid #e0a040; border-radius: 10px; }
+h1 { margin: 0; font-size: 24px; letter-spacing: 1px; text-shadow: 0 0 16px #ff7a1a; flex: 1; }
+nav ul { list-style: none; display: flex; gap: 8px; margin: 0; padding: 0; flex-wrap: wrap; }
+nav a { color: #1a0f0a; background: linear-gradient(#ffcf6b, #e0a040); text-decoration: none; font-weight: bold;
+  padding: 7px 12px; border-radius: 6px; font-size: 15px; }
+.rayos { font-size: 14px; letter-spacing: 1px; color: #e0a040; border: 1px solid #6b4a2a; border-radius: 999px;
+  padding: 6px 12px; cursor: pointer; display: flex; gap: 6px; align-items: center; }
+.rayos input { accent-color: #5fd3ff; margin: 0; }
+main { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 18px; align-items: start; align-content: start; }
+:is(header, nav, main, article, section, aside, footer) { transition: padding .35s; }
+article, aside { background: #140c0cee; border: 1px solid #6b4a2a; border-radius: 10px; padding: 16px 20px; }
+article { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; }
+article > h2, article > p { grid-column: 1; }
+.sprite { grid-column: 2; grid-row: 1 / 3; image-rendering: pixelated; width: 96px; height: 96px; }
+article section { grid-column: 1 / -1; }
+h2 { margin: 0 0 8px; color: #ffcf6b; font-size: 22px; }
+h3 { margin: 12px 0 4px; color: #e0a040; font-size: 16px; letter-spacing: 1px; text-transform: uppercase; }
+p { margin: 0; line-height: 1.5; font-size: 16px; }
+aside { border-style: dashed; }
+footer { text-align: center; font-size: 13px; color: #a89070; padding: 10px; border-top: 1px solid #6b4a2a; }
+@media (max-width: 760px) { main { grid-template-columns: 1fr; } h1 { font-size: 20px; flex-basis: 100%; } }
+
+/* Rayos X: cada etiqueta semántica se marca con su nombre (solo con CSS: :has mira si la casilla está marcada) */
+body:has(#rayos:checked) :is(header, nav, main, article, section, aside, footer) {
+  position: relative; outline: 2px dashed var(--c); outline-offset: 3px; }
+body:has(#rayos:checked) :is(header, nav, main, article, section, aside, footer)::before {
+  position: absolute; left: 10px; z-index: 2; padding: 1px 8px; border-radius: 4px; background: var(--c);
+  color: #000; font: bold 13px/1.5 'DejaVu Sans Mono', monospace; }
+header { --c: #ff7a7a; } nav { --c: #ffd166; } main { --c: #7cf27a; } article { --c: #5fd3ff; }
+section { --c: #c49bff; } aside { --c: #ff9ff3; } footer { --c: #ffa94d; }
+body:has(#rayos:checked) header::before { content: "<header>"; }
+body:has(#rayos:checked) nav::before { content: "<nav>"; }
+body:has(#rayos:checked) main::before { content: "<main>"; }
+body:has(#rayos:checked) article::before { content: "<article>"; }
+body:has(#rayos:checked) section::before { content: "<section>"; }
+body:has(#rayos:checked) aside::before { content: "<aside>"; }
+body:has(#rayos:checked) footer::before { content: "<footer>"; }
+/* Con los rayos X, cada caja deja espacio arriba para su etiqueta */
+body:has(#rayos:checked) :is(header, nav, main, article, section, aside, footer) { padding-top: 26px; }
+body:has(#rayos:checked) :is(header, nav, main, article, section, aside, footer)::before { top: 4px; }
+body:has(#rayos:checked) main { padding: 30px 10px 10px; }
+body:has(#rayos:checked) section { padding-left: 8px; padding-right: 8px; padding-bottom: 6px; }
+body:has(#rayos:checked) section + section { margin-top: 12px; }
