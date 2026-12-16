@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Música y tráiler (avance del curso)</title>
+  <link rel="icon" href="icono.svg">
+  <!-- Avance: el MISMO audio y video, con el CSS que veremos en el curso de CSS -->
+  <link rel="stylesheet" href="css/avance.css">
+</head>
+<body>
+  <main>
+    <h1>LA CRIPTA DEL CÓDIGO</h1>
+    <p class="sub">Tráiler oficial</p>
+    <video controls width="640" height="360" poster="img/trailer-poster.webp">
+      <source src="media/trailer.mp4" type="video/mp4">
+      <source src="media/trailer.webm" type="video/webm">
+      <track src="media/subtitulos.vtt" kind="subtitles" srclang="es" label="Español" default>
+      Tu navegador no puede reproducir video. <a href="media/trailer.mp4">Descarga el tráiler</a>.
+    </video>
+    <div class="musica">
+      <span>🎵 Música del juego</span>
+      <audio controls loop>
+        <source src="media/musica.mp3" type="audio/mpeg">
+        <source src="media/musica.ogg" type="audio/ogg">
+        Tu navegador no puede reproducir audio. <a href="media/musica.mp3">Descarga la música</a>.
+      </audio>
+    </div>
+  </main>
+</body>
+</html>

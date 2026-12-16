@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Música y tráiler | La Cripta del Código</title>
+  <meta name="description" content="La música y el tráiler de La Cripta del Código: audio y video con HTML (controls, loop, poster, source y track con subtítulos).">
+  <link rel="icon" href="icono.svg">
+</head>
+<body>
+  <img src="img/logo.svg" alt="Escudo de La Cripta del Código" width="60" height="70">
+  <h1>La Cripta del Código</h1>
+
+  <h2>La música del juego</h2>
+  <!-- audio: controls muestra los botones; loop la repite al terminar -->
+  <audio controls loop>
+    <!-- source: el navegador usa el primer formato que pueda reproducir -->
+    <source src="media/musica.mp3" type="audio/mpeg">
+    <source src="media/musica.ogg" type="audio/ogg">
+    <!-- Este texto solo aparece si el navegador no puede reproducir audio -->
+    Tu navegador no puede reproducir audio. <a href="media/musica.mp3">Descarga la música</a>.
+  </audio>
+
+  <h2>El tráiler</h2>
+  <!-- video: poster es la imagen antes de darle play; width y height reservan el espacio -->
+  <video controls width="640" height="360" poster="img/trailer-poster.webp">
+    <source src="media/trailer.mp4" type="video/mp4">
+    <source src="media/trailer.webm" type="video/webm">
+    <!-- track: los subtítulos, en un archivo .vtt -->
+    <track src="media/subtitulos.vtt" kind="subtitles" srclang="es" label="Español" default>
+    Tu navegador no puede reproducir video. <a href="media/trailer.mp4">Descarga el tráiler</a>.
+  </video>
+
+  <p>Música y tráiler originales, hechos para el curso.</p>
+</body>
+</html>

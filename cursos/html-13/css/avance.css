@@ -1,0 +1,14 @@
+/* Estilos del avance: los veremos en el curso de CSS */
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; color: #f3e6c8; font-family: Georgia, serif;
+  background: linear-gradient(#0c070cdd, #0c070cf2), url(../img/portada.webp) center / cover, #0c070c; }
+main { width: min(720px, calc(100vw - 32px)); text-align: center; padding: 16px 0; }
+h1 { margin: 0; font-size: clamp(24px, 5vw, 36px); letter-spacing: 4px; text-shadow: 0 0 22px #ff7a1a, 0 3px 0 #000; }
+.sub { margin: 4px 0 16px; color: #e0a040; letter-spacing: 3px; text-transform: uppercase; font-size: 13px; }
+video { display: block; width: 100%; height: auto; border: 3px solid #e0a040; border-radius: 10px; background: #000;
+  box-shadow: 0 0 40px #ff7a1a44, 0 20px 40px #000a; }
+video::cue { font-family: Georgia, serif; background: #000c; color: #ffe9b0; }
+.musica { display: flex; align-items: center; gap: 14px; margin-top: 18px; padding: 10px 16px; background: #140c0cee;
+  border: 1px solid #6b4a2a; border-radius: 999px; }
+.musica span { white-space: nowrap; color: #e0a040; font-size: 15px; letter-spacing: 1px; }
+.musica audio { flex: 1; min-width: 0; height: 40px; }
+@media (max-width: 560px) { .musica { flex-direction: column; border-radius: 14px; } .musica audio { width: 100%; } }
