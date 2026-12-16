@@ -1,0 +1,34 @@
+/* Estilos del avance: los veremos en el curso de CSS */
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; color: #f3e6c8; font-family: Georgia, serif;
+  background: radial-gradient(ellipse at 50% 0%, #3a1830, #0f0a12 70%); }
+header { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between;
+  max-width: 1180px; margin: 0 auto; padding: 28px 24px 10px; }
+h1 { margin: 0; font-size: 38px; letter-spacing: 4px; text-transform: uppercase; text-shadow: 0 0 22px #ff7a1a; }
+#revelar { font: 600 18px Georgia, serif; color: #fff; background: #5b1f6e; border: 2px solid #c58bff; border-radius: 999px;
+  padding: 10px 20px; cursor: pointer; box-shadow: 0 0 18px #a34dff66; }
+#revelar[aria-pressed="true"] { background: #2a1030; }
+main { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; max-width: 1180px;
+  margin: 0 auto; padding: 14px 24px 30px; }
+.personaje { position: relative; padding: 18px 18px 16px; background: #1c1218; border: 2px solid #8a6a3a; border-radius: 12px;
+  box-shadow: inset 0 0 22px #000b; text-align: center; }
+.personaje img { width: 112px; height: 112px; image-rendering: pixelated; display: block; margin: 6px auto 0; }
+.personaje h2 { margin: 6px 0 2px; font-size: 24px; }
+.personaje p { margin: 0 0 12px; font-size: 15px; color: #c9b38a; min-height: 2.6em; }
+/* attr(): CSS muestra el valor de un data-* */
+.personaje::before { content: attr(data-clase); position: absolute; top: 12px; left: 12px; font: 700 12px system-ui, sans-serif;
+  letter-spacing: 2px; text-transform: uppercase; padding: 4px 8px; border-radius: 6px; background: #2c6e49; color: #fff; }
+.enemigo::before { background: #8e2b2b; }
+/* Selector por atributo: el jefe se ve distinto */
+[data-clase="jefe"] { border-color: #c58bff; box-shadow: 0 0 30px #a34dff88, inset 0 0 22px #000b; animation: aparece .6s ease-out; }
+[data-clase="jefe"]::before { background: #7b2fbf; }
+@keyframes aparece { from { transform: scale(.6); opacity: 0; } }
+.stat { display: grid; grid-template-columns: 70px 1fr 38px; align-items: center; gap: 8px; margin-top: 7px;
+  font: 600 13px system-ui, sans-serif; text-align: left; }
+.stat span:first-child { text-transform: uppercase; letter-spacing: 1px; color: #e0a040; }
+.barra { height: 12px; background: #0b070b; border-radius: 6px; overflow: hidden; border: 1px solid #3a2a20; }
+.barra i { display: block; height: 100%; width: 0; border-radius: 6px; transition: width 1s ease-out; }
+.vida i { background: linear-gradient(90deg, #b3202f, #ff4f5e); }
+.ataque i { background: linear-gradient(90deg, #c46a10, #ffb347); }
+.defensa i { background: linear-gradient(90deg, #2556a8, #6aa8ff); }
+.stat b { text-align: right; }

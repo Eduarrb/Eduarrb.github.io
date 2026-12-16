@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estadísticas de personajes | La Cripta del Código</title>
+  <meta name="description" content="Los personajes de La Cripta del Código con sus estadísticas: atributos globales (id, class, title, hidden) y data-* en HTML.">
+  <link rel="icon" href="icono.svg">
+</head>
+<body>
+  <img src="img/logo.svg" alt="Escudo de La Cripta del Código" width="60" height="70">
+  <h1>Los personajes</h1>
+  <p>Pasa el mouse sobre cada personaje para leer su lema.</p>
+
+  <!-- id: un nombre único · class: un grupo (se repite) · title: el texto al pasar el mouse
+       data-*: datos del juego que no se ven, pero CSS y JavaScript pueden leer -->
+  <article id="caballero" class="personaje heroe" title="¡Por el código limpio!"
+           data-clase="guerrero" data-vida="100" data-ataque="12" data-defensa="9">
+    <img src="img/caballero.png" alt="Caballero con armadura y espada" width="128" height="128">
+    <h2>Caballero</h2>
+    <p>El único que se atreve a bajar a la cripta.</p>
+  </article>
+
+  <article id="esqueleto" class="personaje enemigo" title="Clac, clac, clac…"
+           data-clase="no-muerto" data-vida="40" data-ataque="8" data-defensa="3">
+    <img src="img/esqueleto.png" alt="Esqueleto de ojos rojos" width="128" height="128">
+    <h2>Esqueleto</h2>
+    <p>Vigila los pasillos. Se arma y se desarma.</p>
+  </article>
+
+  <article id="slime" class="personaje enemigo" title="Blub."
+           data-clase="baba" data-vida="25" data-ataque="4" data-defensa="2">
+    <img src="img/slime.png" alt="Slime verde" width="128" height="128">
+    <h2>Slime</h2>
+    <p>Lento, pegajoso y siempre en el peor lugar.</p>
+  </article>
+
+  <!-- hidden: el jefe está en el HTML, pero el navegador no lo muestra -->
+  <article id="jefe" class="personaje enemigo jefe" title="Nadie cierra mis etiquetas."
+           data-clase="jefe" data-vida="300" data-ataque="25" data-defensa="15" hidden>
+    <img src="img/jefe.png" alt="Esqueleto morado con corona de oro" width="128" height="128">
+    <h2>El Rey Sin Cerrar</h2>
+    <p>El jefe secreto del fondo de la cripta.</p>
+  </article>
+</body>
+</html>
