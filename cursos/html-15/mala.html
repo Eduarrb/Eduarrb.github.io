@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menú principal (versión MALA) | La Cripta del Código</title>
+  <link rel="icon" href="icono.svg">
+  <!-- ⚠️ VERSIÓN MALA, a propósito: se ve igual, pero sin teclado ni lector de pantalla -->
+  <link rel="stylesheet" href="css/menu.css">
+  <script src="js/menu.js" defer></script>
+</head>
+<body>
+  <div id="aviso"></div>
+  <header>
+    <img src="img/logo.svg" width="60" height="70">
+    <h1>La Cripta del Código</h1>
+    <div class="icono" id="silenciar" onclick="silenciar()">🔊</div>
+  </header>
+
+  <main>
+    <img src="img/caballero.png" width="128" height="128">
+    <div class="menu">
+      <div class="boton" onclick="avisar('¡Que empiece la aventura!')">Jugar</div>
+      <div class="boton" onclick="avisar('Partida guardada: nivel 3')">Continuar</div>
+      <div class="boton" onclick="location='creditos.html'">Créditos</div>
+    </div>
+
+    <div class="opciones">
+      <div class="titulo">Opciones</div>
+      <p><span>Volumen de la música</span> <input type="range" min="0" max="100" value="70"></p>
+      <p><input type="checkbox" checked> <span>Mostrar subtítulos</span></p>
+    </div>
+  </main>
+</body>
+</html>

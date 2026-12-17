@@ -1,0 +1,27 @@
+/* Estilos del avance: los veremos en el curso de CSS */
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; color: #f3e6c8; font-family: Georgia, serif;
+  background: linear-gradient(#0c070ccc, #0c070cf2), url(../img/portada.webp) center / cover, #0c070c; }
+header { position: relative; display: flex; align-items: center; justify-content: center; gap: 16px; padding: 26px 24px 4px; }
+h1 { margin: 0; font-size: 36px; letter-spacing: 4px; text-transform: uppercase; text-shadow: 0 0 22px #ff7a1a; }
+#silenciar { position: absolute; right: 24px; top: 26px; width: 54px; height: 54px; display: grid; place-items: center; font-size: 26px;
+  background: #1c1218; border: 2px solid #8a6a3a; border-radius: 50%; cursor: pointer; color: inherit; }
+main { display: grid; justify-items: center; gap: 6px; padding: 0 24px 30px; }
+main > img { width: 104px; height: 104px; image-rendering: pixelated; }
+nav ul, .menu { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; width: min(340px, 80vw); }
+nav button, nav a, .boton { display: block; width: 100%; padding: 13px 0; font: 700 22px Georgia, serif; letter-spacing: 3px; text-align: center;
+  text-transform: uppercase; color: #f3e6c8; text-decoration: none; background: linear-gradient(#3a1d12, #22110b);
+  border: 2px solid #a8742c; border-radius: 10px; cursor: pointer; }
+nav button:hover, nav a:hover, .boton:hover { border-color: #ffb347; }
+/* El foco visible: así se ve en qué botón estás al usar el teclado. Nunca lo quites */
+:focus-visible { outline: 4px solid #ffd54a; outline-offset: 4px; box-shadow: 0 0 22px #ffd54a99; }
+section, .opciones { margin-top: 14px; width: min(340px, 80vw); padding: 10px 18px 6px; background: #140c0cdd; border: 1px solid #6b4a2a; border-radius: 12px; }
+h2, .titulo { margin: 0 0 6px; font-size: 18px; letter-spacing: 3px; text-transform: uppercase; color: #e0a040; }
+section p, .opciones p { display: flex; align-items: center; gap: 10px; margin: 8px 0; font-size: 16px; }
+input[type=range] { flex: 1; accent-color: #e0a040; }
+input[type=checkbox] { width: 20px; height: 20px; accent-color: #e0a040; }
+#aviso { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; transition: .25s; padding: 12px 20px;
+  background: #ffd54a; color: #1b1b1b; font: 700 18px Georgia, serif; border-radius: 10px; pointer-events: none; }
+#aviso.visible { opacity: 1; transform: translate(-50%, 0); }
+.creditos { min-height: 100vh; place-content: center; text-align: center; font-size: 20px; }
+.creditos a { color: #ffd54a; }

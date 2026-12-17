@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<!-- lang: el lector de pantalla habla en español -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menú principal (avance del curso) | La Cripta del Código</title>
+  <meta name="description" content="El menú principal de La Cripta del Código, accesible: se usa con el teclado y lo entiende un lector de pantalla.">
+  <link rel="icon" href="icono.svg">
+  <!-- Avance: el MISMO HTML, con el CSS y el JavaScript que veremos en sus cursos -->
+  <link rel="stylesheet" href="css/menu.css">
+  <script src="js/menu.js" defer></script>
+</head>
+<body>
+  <div id="aviso" role="status"></div>
+  <header>
+    <!-- alt vacío: el logo es decorativo, el h1 ya dice el nombre -->
+    <img src="img/logo.svg" alt="" width="60" height="70">
+    <h1>La Cripta del Código</h1>
+    <!-- Un botón que solo tiene un ícono necesita un nombre: aria-label -->
+    <button type="button" id="silenciar" aria-label="Silenciar música">🔊</button>
+  </header>
+
+  <main>
+    <img src="img/caballero.png" alt="Un caballero con espada, listo para bajar a la cripta" width="128" height="128">
+
+    <!-- aria-label: el nombre del menú para el lector de pantalla -->
+    <nav aria-label="Menú principal">
+      <ul>
+        <!-- button: hace algo en esta página. Funciona con Tab, Enter y Espacio -->
+        <li><button type="button" id="jugar">Jugar</button></li>
+        <li><button type="button" id="continuar">Continuar</button></li>
+        <!-- a: lleva a otra página -->
+        <li><a href="creditos.html">Créditos</a></li>
+      </ul>
+    </nav>
+
+    <section aria-labelledby="titulo-opciones">
+      <h2 id="titulo-opciones">Opciones</h2>
+      <!-- Cada control con su label: for = el id del control -->
+      <p>
+        <label for="volumen">Volumen de la música</label>
+        <input type="range" id="volumen" min="0" max="100" value="70">
+      </p>
+      <p>
+        <input type="checkbox" id="subtitulos" checked>
+        <label for="subtitulos">Mostrar subtítulos</label>
+      </p>
+    </section>
+  </main>
+</body>
+</html>
