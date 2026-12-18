@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vista previa: así se ve tu página en un buscador y al compartirla</title>
+  <meta name="description" content="Lee las metaetiquetas de una página y muestra cómo se vería en un buscador y al compartir el enlace en un chat.">
+  <link rel="icon" href="icono.svg">
+  <link rel="stylesheet" href="css/vista-previa.css">
+  <script src="js/vista-previa.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Vista previa</h1>
+    <p>
+      <label for="pagina">Página</label>
+      <select id="pagina">
+        <option value="index.html">Con metaetiquetas (index.html)</option>
+        <option value="mala.html">Sin metaetiquetas (mala.html)</option>
+      </select>
+    </p>
+  </header>
+
+  <main>
+    <section id="buscador" aria-labelledby="t-buscador">
+      <h2 id="t-buscador">En un buscador</h2>
+      <article class="resultado">
+        <p class="sitio"><img id="r-icono" src="" alt="" width="18" height="18"> <span id="r-url"></span></p>
+        <h3 id="r-titulo"></h3>
+        <p id="r-descripcion"></p>
+      </article>
+      <ul class="faltan" id="faltan-buscador"></ul>
+    </section>
+
+    <section id="chat" aria-labelledby="t-chat">
+      <h2 id="t-chat">Al compartir en un chat</h2>
+      <ol class="mensajes" id="mensajes">
+        <li class="suyo">¿Ya terminaste tu juego? Pásame el enlace 👀</li>
+      </ol>
+      <form id="enviar">
+        <label for="mensaje" class="oculto">Mensaje</label>
+        <input id="mensaje" autocomplete="off" placeholder="Escribe un mensaje">
+        <button type="submit" aria-label="Enviar">➤</button>
+      </form>
+      <ul class="faltan" id="faltan-chat"></ul>
+    </section>
+  </main>
+</body>
+</html>

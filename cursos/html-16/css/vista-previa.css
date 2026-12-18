@@ -1,0 +1,40 @@
+/* Herramienta de la lección 16: no es parte del juego */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif; color: #202124; background: #eef0f4; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 22px; background: #fff;
+  border-bottom: 1px solid #d9dce3; }
+h1 { margin: 0; font-size: 20px; }
+header p { margin: 0; display: flex; gap: 8px; align-items: center; font-size: 14px; }
+select { font: inherit; padding: 4px 6px; }
+main { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 18px; padding: 16px 22px; align-items: start; }
+html[data-vista="buscador"] #chat, html[data-vista="chat"] #buscador { display: none; }
+html[data-vista] main { grid-template-columns: minmax(0, 520px); justify-content: center; }
+section { background: #fff; border: 1px solid #d9dce3; border-radius: 14px; padding: 14px 18px; }
+h2 { margin: 0 0 12px; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: #6b7280; }
+/* El resultado del buscador */
+.resultado { max-width: 600px; }
+.sitio { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 13px; color: #4d5156; }
+.sitio img { border-radius: 4px; background: #e8eaed; }
+#r-titulo { margin: 4px 0; font-size: 20px; font-weight: 400; color: #2b4fd8; }
+#r-descripcion { margin: 0; font-size: 14px; line-height: 1.5; color: #4d5156; }
+/* El chat */
+.mensajes { list-style: none; margin: 0; padding: 12px; display: grid; gap: 10px; min-height: 120px; background: #e6e1f2; border-radius: 10px; }
+.mensajes li { max-width: 84%; padding: 8px 12px; border-radius: 12px; font-size: 15px; background: #fff; justify-self: start; }
+.mensajes li.mio { justify-self: end; background: #d7e3ff; animation: entra .35s ease-out; }
+@keyframes entra { from { opacity: 0; transform: translateY(12px); } }
+.enlace { color: #2b4fd8; word-break: break-all; }
+.tarjeta { margin: 0 0 6px; overflow: hidden; background: #f4f6fb; border-left: 4px solid #7c5cff; border-radius: 8px; }
+.tarjeta img { display: block; width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; }
+.tarjeta div { padding: 8px 10px; }
+.tarjeta b { display: block; font-size: 15px; }
+.tarjeta small { display: block; margin-top: 2px; font-size: 13px; color: #555; }
+.tarjeta .dominio { margin-top: 4px; color: #888; font-size: 12px; }
+form { display: flex; gap: 8px; margin-top: 10px; }
+form input { flex: 1; font: inherit; padding: 10px 14px; border: 1px solid #c9ccd6; border-radius: 22px; }
+form button { width: 44px; border: 0; border-radius: 50%; font-size: 18px; color: #fff; background: #7c5cff; cursor: pointer; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* Lo que falta */
+.faltan { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.faltan li { padding: 3px 10px; font-size: 13px; font-weight: 600; color: #b3261e; background: #fde7e6; border-radius: 20px; }
+.faltan:empty { display: none; }
+.mensajes li.sin-animar { animation: none; }
