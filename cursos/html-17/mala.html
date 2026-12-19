@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<!-- La versión SIN medidas ni title: el iframe mide 300 por 150 y el lector no sabe qué es -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arcade de la Cripta: juega aquí</title>
+  <meta name="description" content="Juega a La Cripta del Código sin salir de la página: el juego vive dentro de un iframe.">
+  <link rel="icon" href="icono.svg">
+</head>
+<body>
+  <header>
+    <img src="img/logo.svg" alt="" width="60" height="70">
+    <h1>Arcade de la Cripta</h1>
+  </header>
+
+  <main>
+    <p>Recoge las monedas y esquiva al esqueleto. Haz clic en el juego y usa las flechas.</p>
+
+    <!-- iframe: una página dentro de otra. title: su nombre para el lector de pantalla -->
+    <iframe src="juego.html"></iframe>
+
+    <h2>Más niveles</h2>
+    <!-- loading="lazy": se cargan cuando bajas hasta ellos -->
+    <iframe src="juego.html?nivel=2"></iframe>
+    <iframe src="juego.html?nivel=3"></iframe>
+  </main>
+</body>
+</html>

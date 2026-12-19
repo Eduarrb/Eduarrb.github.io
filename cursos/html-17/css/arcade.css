@@ -1,0 +1,12 @@
+/* Estilos del avance: los veremos en el curso de CSS */
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; color: #f3e6c8; font-family: Georgia, serif;
+  background: linear-gradient(#0c070ccc, #0c070cf2), url(../img/portada.webp) center / cover fixed, #0c070c; }
+header { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 22px 24px 0; }
+h1 { margin: 0; font-size: 34px; letter-spacing: 4px; text-transform: uppercase; text-shadow: 0 0 22px #ff7a1a; }
+main { display: grid; justify-items: center; gap: 14px; max-width: 720px; margin: 0 auto; padding: 0 24px 40px; text-align: center; }
+main p { margin: 8px 0 0; font-size: 18px; }
+h2 { margin: 22px 0 0; font-size: 20px; letter-spacing: 3px; text-transform: uppercase; color: #e0a040; }
+/* El iframe se ve como la pantalla de una máquina de arcade */
+iframe { width: 100%; max-width: 640px; height: auto; aspect-ratio: 16 / 9; border: 6px solid #a8742c; border-radius: 12px;
+  background: #0c070c; box-shadow: 0 0 0 3px #22110b, 0 0 40px #ff7a1a55; }

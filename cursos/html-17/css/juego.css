@@ -1,0 +1,5 @@
+/* Estilos del juego: los veremos en el curso de CSS */
+html, body { margin: 0; height: 100%; background: #0c070c; }
+body { display: grid; place-items: center; overflow: hidden; }
+/* El lienzo mide 320x180 píxeles, pero se muestra al tamaño de la ventana, sin deformarse */
+canvas { display: block; width: 100%; max-height: 100%; aspect-ratio: 16 / 9; object-fit: contain; image-rendering: pixelated; }
