@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reto #3: Adivina el número</title>
+  <meta name="description" content="El cofre de la cripta guarda un número del 1 al 100. Tienes 7 antorchas para adivinarlo. Hecho con HTML, CSS y JavaScript.">
+  <link rel="icon" href="icono.svg">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      font-family: system-ui, sans-serif; color: #f5ecd7;
+      background: radial-gradient(circle at 50% 35%, #2b2235 0%, #120e18 70%);
+    }
+    main { width: min(92vw, 600px); text-align: center; padding: 1rem 0; }
+    h1 { font-size: clamp(1.6rem, 5vw, 2.4rem); margin: 0 0 .2em; letter-spacing: .04em; }
+    .sub { margin: 0 0 1em; opacity: .75; }
+
+    /* El cofre: tapa y caja. Al acertar, la tapa se abre y sale el brillo */
+    .escena { position: relative; height: 150px; display: grid; place-items: end center; margin-bottom: .6rem; }
+    #cofre { position: relative; width: 150px; height: 104px; }
+    #cofre .caja, #cofre .tapa {
+      position: absolute; left: 0; right: 0; background: #7a4a24; border: 5px solid #3d2410;
+    }
+    #cofre .caja { bottom: 0; height: 64px; border-radius: 0 0 10px 10px; }
+    #cofre .tapa {
+      bottom: 59px; height: 45px; border-radius: 30px 30px 4px 4px; transform-origin: 0 100%;
+      transition: transform .6s cubic-bezier(.3, 1.6, .5, 1);
+    }
+    #cofre .caja::before, #cofre .tapa::before {
+      content: ''; position: absolute; top: 0; bottom: 0; width: 14px; left: 26px; background: #c9a227;
+      box-shadow: 74px 0 #c9a227;
+    }
+    #cofre .cerradura {
+      position: absolute; left: 50%; bottom: 36px; width: 26px; height: 30px; margin-left: -13px; z-index: 2;
+      background: #ffd166; border: 4px solid #3d2410; border-radius: 6px;
+    }
+    #cofre .brillo {
+      position: absolute; left: 50%; bottom: 50px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%;
+      background: #ffd166; box-shadow: 0 0 0 0 #ffd16600; opacity: 0; transition: .5s;
+    }
+    #cofre.abierto .tapa { transform: rotate(-38deg) translate(-6px, -8px); }
+    #cofre.abierto .brillo { opacity: 1; box-shadow: 0 -10px 60px 40px #ffd166aa; }
+
+    /* Antorchas = intentos que quedan */
+    .antorchas { display: flex; gap: .5rem; justify-content: center; margin: 0 0 1rem; }
+    .antorcha { font-size: 1.9rem; transition: .3s; }
+    .antorcha.apagada { filter: grayscale(1) brightness(.45); transform: scale(.8); }
+
+    /* El rango donde puede estar el número */
+    .rango { position: relative; margin: 0 0 .5rem; padding-top: 30px; }
+    .pista-rango { position: relative; height: 16px; border-radius: 999px; background: #241c2e; border: 2px solid #3b3048; }
+    #tramo {
+      position: absolute; top: -2px; bottom: -2px; border-radius: 999px; background: #ffd166;
+      box-shadow: 0 0 16px #ffd16688; transition: left .5s, width .5s; min-width: 6px;
+    }
+    #marcas { position: absolute; left: 0; right: 0; top: 0; height: 28px; }
+    /* Cada intento deja una rayita; solo el último lleva su número */
+    .marca {
+      position: absolute; bottom: 0; width: 3px; height: 12px; margin-left: -1.5px; border-radius: 2px; background: #8a7f99;
+    }
+    .marca.ultima {
+      width: auto; height: auto; margin: 0; transform: translateX(-50%); font-size: .85rem; font-weight: 800;
+      padding: .1rem .4rem; border-radius: 6px; background: #3b3048; color: #f5ecd7;
+    }
+    .marca.acierto { background: #7cf27a; color: #12301a; }
+    .extremos { display: flex; justify-content: space-between; font-size: .85rem; opacity: .7; margin-top: .3rem; }
+    .entre { margin: .2rem 0 1rem; font-size: 1.1rem; }
+    .entre b { color: #ffd166; }
+
+    #formulario { display: flex; gap: .7rem; justify-content: center; }
+    #numero {
+      width: 9rem; font: inherit; font-size: 1.6rem; font-weight: 800; text-align: center; padding: .4rem;
+      border-radius: 14px; border: 3px solid #3b3048; background: #1c1624; color: #f5ecd7;
+    }
+    #numero::-webkit-inner-spin-button, #numero::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    #numero { -moz-appearance: textfield; appearance: textfield; }
+    #numero:focus { outline: none; border-color: #ffd166; }
+    #probar {
+      font: inherit; font-weight: 800; font-size: 1.2rem; padding: .6rem 1.6rem; cursor: pointer; color: #1b1424;
+      border: none; border-radius: 16px; background: #ffd166; box-shadow: 0 5px 0 #b8862b;
+    }
+    #probar:disabled, #numero:disabled { opacity: .35; cursor: default; }
+    #mensaje { min-height: 1.6em; font-size: 1.3rem; font-weight: 700; margin: 1rem 0 .6rem; }
+    #mensaje.acierto { color: #7cf27a; }
+    #mensaje.mas-alto, #mensaje.mas-bajo { color: #9fc5ff; }
+    #mensaje.error { color: #ff7b7b; }
+    #otra {
+      font: inherit; font-weight: 800; font-size: 1.05rem; padding: .7rem 2rem;
+      border: 2px solid #ffd166; border-radius: 999px; cursor: pointer; color: #ffd166; background: none;
+    }
+    #otra[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>El cofre de la cripta</h1>
+    <p class="sub">Guarda un número del 1 al 100. Tienes 7 antorchas para adivinarlo.</p>
+
+    <div class="escena">
+      <div id="cofre" aria-hidden="true">
+        <div class="brillo"></div><div class="caja"></div><div class="tapa"></div><div class="cerradura"></div>
+      </div>
+    </div>
+
+    <div class="antorchas" aria-label="Intentos que quedan">
+      <span class="antorcha">🔥</span><span class="antorcha">🔥</span><span class="antorcha">🔥</span>
+      <span class="antorcha">🔥</span><span class="antorcha">🔥</span><span class="antorcha">🔥</span>
+      <span class="antorcha">🔥</span>
+    </div>
+
+    <div class="rango">
+      <div id="marcas"></div>
+      <div class="pista-rango"><div id="tramo"></div></div>
+      <div class="extremos"><span>1</span><span>100</span></div>
+    </div>
+    <p class="entre">Está entre <b id="desde">1</b> y <b id="hasta">100</b></p>
+
+    <form id="formulario" novalidate>
+      <input id="numero" type="number" min="1" max="100" placeholder="?" aria-label="Tu número" autocomplete="off">
+      <button id="probar">Probar</button>
+    </form>
+
+    <p id="mensaje" aria-live="polite">Escribe un número y pulsa Probar.</p>
+    <button id="otra" hidden>Otra partida</button>
+  </main>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
