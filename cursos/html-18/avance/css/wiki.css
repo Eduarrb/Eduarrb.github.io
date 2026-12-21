@@ -1,0 +1,83 @@
+/* Avance: el MISMO HTML de la wiki, con el CSS que veremos en el curso de CSS */
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; color: #f3e6c8; font: 17px/1.55 Georgia, serif; background: #0c070c;
+  background-image: radial-gradient(circle at 50% -10%, #3a1d2a 0, transparent 60%), linear-gradient(#0c070c, #120a10);
+  display: grid; grid-template-rows: auto 1fr auto; }
+a { color: #ffcf6b; }
+
+/* El header y el menú: iguales en todas las páginas */
+header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 14px; padding: 12px 32px;
+  background: #140c0ef2; border-bottom: 2px solid #e0a040; box-shadow: 0 6px 24px #0008; }
+header > p { margin: 0; flex: 1; font-size: 22px; font-weight: bold; letter-spacing: 1px; }
+header > p a { color: #f3e6c8; text-decoration: none; text-shadow: 0 0 14px #ff7a1a; }
+nav ul { list-style: none; display: flex; gap: 8px; margin: 0; padding: 0; }
+nav a { display: block; padding: 8px 16px; border: 1px solid #6b4a2a; border-radius: 6px; color: #f3e6c8;
+  text-decoration: none; font-weight: bold; transition: background .2s, color .2s; }
+nav a:hover { background: #2a1a12; }
+/* aria-current: la página en la que estás, resaltada */
+nav a[aria-current="page"] { background: linear-gradient(#ffcf6b, #e0a040); color: #1a0f0a; border-color: #ffcf6b; }
+
+main { width: min(1100px, 100% - 48px); margin: 28px auto 40px; }
+h1 { margin: 0 0 18px; font-size: 44px; color: #ffcf6b; letter-spacing: 1px; text-shadow: 0 0 22px #ff7a1a88; }
+h2 { margin: 0 0 8px; color: #ffcf6b; }
+footer { padding: 16px; text-align: center; font-size: 14px; color: #a89070; border-top: 1px solid #3a2a1a; }
+footer p { margin: 0; }
+
+/* Inicio */
+figure { margin: 0 0 18px; position: relative; }
+figure img { display: block; width: 100%; height: 300px; object-fit: cover; border-radius: 12px; border: 2px solid #6b4a2a; }
+figcaption { position: absolute; left: 16px; bottom: 12px; padding: 4px 12px; border-radius: 6px; background: #000a;
+  font-style: italic; font-size: 15px; }
+main > section { margin-top: 26px; padding: 18px 22px; background: #140c0ecc; border: 1px solid #6b4a2a; border-radius: 12px; }
+iframe, video { display: block; width: 100%; max-width: 760px; height: auto; aspect-ratio: 16 / 9; border: 2px solid #e0a040;
+  border-radius: 8px; background: #000; }
+
+/* Personajes: una tarjeta por article; data-clase cambia el color */
+main:has(> article) { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; align-content: start; }
+main:has(> article) > :is(h1, p) { grid-column: 1 / -1; margin-bottom: 0; }
+article { padding: 18px; text-align: center; background: #140c0ecc; border: 2px solid var(--c, #6b4a2a); border-radius: 12px;
+  box-shadow: 0 0 24px color-mix(in srgb, var(--c, #6b4a2a) 30%, transparent); }
+article[data-clase="guerrero"] { --c: #e0a040; }
+article[data-clase="no-muerto"] { --c: #d94a4a; }
+article[data-clase="baba"] { --c: #5fbf5a; }
+article[data-clase="jefe"] { --c: #a86bff; }
+article img { width: 112px; height: 112px; image-rendering: pixelated; }
+article p { font-size: 15px; min-height: 48px; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 12px 0 0; text-align: left; font-size: 15px; }
+dt { color: #a89070; text-transform: uppercase; font-size: 12px; letter-spacing: 1px; align-self: center; }
+dd { margin: 0; font-weight: bold; color: var(--c); }
+
+/* Récords */
+table { width: 100%; border-collapse: collapse; background: #140c0ecc; border: 2px solid #e0a040; border-radius: 12px; overflow: hidden; }
+caption { padding: 0 0 12px; text-align: left; font-size: 22px; color: #ffcf6b; letter-spacing: 1px; }
+th, td { padding: 12px 18px; text-align: left; border-bottom: 1px solid #3a2a1a; }
+thead th { color: #a89070; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; }
+tbody tr:first-child { background: linear-gradient(90deg, #e0a04033, transparent); }
+tbody tr:first-child th::after { content: " 👑"; }
+tfoot { color: #a89070; font-style: italic; }
+
+/* Únete: el formulario */
+form { max-width: 560px; padding: 22px 26px; background: #140c0ecc; border: 2px solid #e0a040; border-radius: 12px; }
+form p { margin: 0 0 14px; }
+form > p > label:first-child { display: block; margin-bottom: 4px; color: #a89070; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; }
+input[type="text"], input[type="email"], select { width: 100%; padding: 10px 12px; font: inherit; color: #f3e6c8;
+  background: #0c070c; border: 1px solid #6b4a2a; border-radius: 6px; }
+input:focus-visible, select:focus-visible { outline: 2px solid #ffcf6b; }
+input:user-invalid { border-color: #d94a4a; }
+input:user-valid { border-color: #5fbf5a; }
+fieldset { display: flex; gap: 16px; margin: 0 0 14px; padding: 10px 14px; border: 1px solid #6b4a2a; border-radius: 6px; }
+legend { padding: 0 6px; color: #a89070; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; }
+input[type="radio"], input[type="checkbox"] { accent-color: #e0a040; }
+button { padding: 12px 22px; font: bold 17px Georgia, serif; color: #1a0f0a; background: linear-gradient(#ffcf6b, #e0a040);
+  border: 0; border-radius: 8px; cursor: pointer; }
+
+/* Bienvenida */
+main > img { image-rendering: pixelated; width: 128px; height: 128px; }
+
+@media (max-width: 800px) {
+  header { flex-wrap: wrap; padding: 10px 16px; justify-content: center; }
+  header > p { flex-basis: 100%; text-align: center; }
+  nav a { padding: 6px 10px; font-size: 15px; }
+  h1 { font-size: 34px; }
+  main:has(> article) { grid-template-columns: repeat(2, 1fr); }
+}

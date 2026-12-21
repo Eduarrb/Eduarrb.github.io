@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Cripta del Código: la wiki oficial</title>
+  <meta name="description" content="La wiki de La Cripta del Código: personajes, récords, el tráiler y el juego para jugar en el navegador. Hecha solo con HTML.">
+
+  <!-- Open Graph: la tarjeta que sale al compartir el enlace (lección 16) -->
+  <meta property="og:title" content="La Cripta del Código: la wiki oficial">
+  <meta property="og:description" content="Personajes, récords, el tráiler y el juego. Todo en una wiki hecha solo con HTML.">
+  <meta property="og:image" content="https://eduarrb.github.io/cursos/html-18/wiki/img/compartir.jpg">
+  <meta property="og:image:alt" content="Un caballero frente a la cripta, con un esqueleto y el Rey Esqueleto">
+  <meta property="og:url" content="https://eduarrb.github.io/cursos/html-18/wiki/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="icono.svg">
+  <link rel="stylesheet" href="css/wiki.css">
+</head>
+<body>
+  <!-- El mismo header, nav y footer en todas las páginas: así el sitio se siente uno solo -->
+  <header>
+    <img src="img/logo.svg" alt="" width="48" height="56">
+    <p><a href="index.html">La Cripta del Código</a></p>
+    <nav aria-label="Menú principal">
+      <ul>
+        <!-- aria-current="page": le dice al lector de pantalla en qué página estás -->
+        <li><a href="index.html" aria-current="page">Inicio</a></li>
+        <li><a href="personajes.html">Personajes</a></li>
+        <li><a href="records.html">Récords</a></li>
+        <li><a href="unete.html">Únete</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>La Cripta del Código</h1>
+
+    <!-- figure + figcaption: una imagen con su pie de foto -->
+    <figure>
+      <img src="img/portada.webp" alt="La entrada de la cripta, de noche, con antorchas a los lados" width="960" height="540">
+      <figcaption>La entrada de la cripta. Nadie sale igual que entró.</figcaption>
+    </figure>
+
+    <p>Un caballero, una cripta y <strong>mil formas de morir</strong>. Esta es la wiki oficial del juego:
+      aquí están los personajes, los mejores récords y el registro para nuevos jugadores.</p>
+
+    <section>
+      <h2>Juega ahora</h2>
+      <p>Haz clic en el juego y usa las flechas para recoger las monedas.</p>
+      <!-- iframe: el juego, que es otra página, dentro de esta (lección 17) -->
+      <iframe src="juego.html" title="La Cripta del Código: nivel 1" width="640" height="360"></iframe>
+    </section>
+
+    <section>
+      <h2>El tráiler</h2>
+      <!-- video con dos formatos y subtítulos (lección 13) -->
+      <video controls width="640" height="360" poster="img/trailer-poster.webp" preload="none">
+        <source src="media/trailer.mp4" type="video/mp4">
+        <source src="media/trailer.webm" type="video/webm">
+        <track src="media/subtitulos.vtt" kind="subtitles" srclang="es" label="Español" default>
+        Tu navegador no puede reproducir video. <a href="media/trailer.mp4">Descarga el tráiler</a>.
+      </video>
+    </section>
+  </main>
+
+  <footer>
+    <p>Wiki de La Cripta del Código · hecha solo con HTML en el curso de Eduardo Arroyo · 2026</p>
+  </footer>
+</body>
+</html>

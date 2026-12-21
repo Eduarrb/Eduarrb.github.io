@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personajes | La Cripta del Código</title>
+  <meta name="description" content="El caballero, el esqueleto, el slime y el Rey Sin Cerrar: los personajes de La Cripta del Código y sus estadísticas.">
+  <link rel="icon" href="icono.svg">
+  <link rel="stylesheet" href="css/wiki.css">
+</head>
+<body>
+  <header>
+    <img src="img/logo.svg" alt="" width="48" height="56">
+    <p><a href="index.html">La Cripta del Código</a></p>
+    <nav aria-label="Menú principal">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="personajes.html" aria-current="page">Personajes</a></li>
+        <li><a href="records.html">Récords</a></li>
+        <li><a href="unete.html">Únete</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Personajes</h1>
+    <p>Un héroe y tres enemigos. Conoce sus fuerzas antes de bajar.</p>
+
+    <!-- article: cada personaje tiene sentido por sí solo (lección 12).
+         data-*: sus datos para el juego, que CSS y JavaScript pueden leer (lección 14) -->
+    <article id="caballero" data-clase="guerrero" data-vida="100" data-ataque="12" data-defensa="9">
+      <img src="img/caballero.png" alt="Caballero con armadura y espada" width="96" height="96">
+      <h2>Caballero</h2>
+      <p>El único que se atreve a bajar a la cripta.</p>
+      <!-- dl: una lista de nombre y valor (lección 4) -->
+      <dl>
+        <dt>Vida</dt><dd>100</dd>
+        <dt>Ataque</dt><dd>12</dd>
+        <dt>Defensa</dt><dd>9</dd>
+      </dl>
+    </article>
+
+    <article id="esqueleto" data-clase="no-muerto" data-vida="40" data-ataque="8" data-defensa="3">
+      <img src="img/esqueleto.png" alt="Esqueleto de ojos rojos" width="96" height="96">
+      <h2>Esqueleto</h2>
+      <p>Vigila los pasillos. Se arma y se desarma.</p>
+      <dl>
+        <dt>Vida</dt><dd>40</dd>
+        <dt>Ataque</dt><dd>8</dd>
+        <dt>Defensa</dt><dd>3</dd>
+      </dl>
+    </article>
+
+    <article id="slime" data-clase="baba" data-vida="25" data-ataque="4" data-defensa="2">
+      <img src="img/slime.png" alt="Slime verde" width="96" height="96">
+      <h2>Slime</h2>
+      <p>Lento, pegajoso y siempre en el peor lugar.</p>
+      <dl>
+        <dt>Vida</dt><dd>25</dd>
+        <dt>Ataque</dt><dd>4</dd>
+        <dt>Defensa</dt><dd>2</dd>
+      </dl>
+    </article>
+
+    <article id="jefe" data-clase="jefe" data-vida="300" data-ataque="25" data-defensa="15">
+      <img src="img/jefe.png" alt="Esqueleto morado con corona de oro" width="96" height="96">
+      <h2>El Rey Sin Cerrar</h2>
+      <p>El jefe del fondo de la cripta. Nadie cierra sus etiquetas.</p>
+      <dl>
+        <dt>Vida</dt><dd>300</dd>
+        <dt>Ataque</dt><dd>25</dd>
+        <dt>Defensa</dt><dd>15</dd>
+      </dl>
+    </article>
+  </main>
+
+  <footer>
+    <p>Wiki de La Cripta del Código · hecha solo con HTML en el curso de Eduardo Arroyo · 2026</p>
+  </footer>
+</body>
+</html>

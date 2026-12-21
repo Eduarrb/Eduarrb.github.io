@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Únete | La Cripta del Código</title>
+  <meta name="description" content="Crea tu jugador para La Cripta del Código: elige tu nombre, tu clase y tu arma.">
+  <link rel="icon" href="icono.svg">
+  <link rel="stylesheet" href="css/wiki.css">
+</head>
+<body>
+  <header>
+    <img src="img/logo.svg" alt="" width="48" height="56">
+    <p><a href="index.html">La Cripta del Código</a></p>
+    <nav aria-label="Menú principal">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="personajes.html">Personajes</a></li>
+        <li><a href="records.html">Récords</a></li>
+        <li><a href="unete.html" aria-current="page">Únete</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Únete a la cripta</h1>
+
+    <!-- El formulario manda los datos a bienvenida.html (lecciones 9, 10 y 11) -->
+    <form action="bienvenida.html" method="get">
+      <p>
+        <label for="nombre">Nombre de jugador</label>
+        <input type="text" id="nombre" name="nombre" required minlength="3" maxlength="12"
+               pattern="[A-Za-z0-9_]+" title="Solo letras, números y guion bajo, sin espacios">
+      </p>
+      <p>
+        <label for="correo">Correo</label>
+        <input type="email" id="correo" name="correo" required>
+      </p>
+
+      <!-- fieldset + legend: agrupa los radios con su pregunta -->
+      <fieldset>
+        <legend>Elige tu clase</legend>
+        <label><input type="radio" name="clase" value="guerrero" required checked> Guerrero</label>
+        <label><input type="radio" name="clase" value="mago"> Mago</label>
+        <label><input type="radio" name="clase" value="arquero"> Arquero</label>
+      </fieldset>
+
+      <p>
+        <label for="arma">Arma inicial</label>
+        <select id="arma" name="arma">
+          <option value="espada">Espada</option>
+          <option value="baculo">Báculo</option>
+          <option value="arco">Arco</option>
+        </select>
+      </p>
+      <p>
+        <label><input type="checkbox" name="novedades" value="si"> Avísame cuando haya niveles nuevos</label>
+      </p>
+      <button type="submit">Entrar a la cripta</button>
+    </form>
+  </main>
+
+  <footer>
+    <p>Wiki de La Cripta del Código · hecha solo con HTML en el curso de Eduardo Arroyo · 2026</p>
+  </footer>
+</body>
+</html>
