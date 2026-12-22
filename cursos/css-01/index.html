@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Cripta del Código: con y sin CSS</title>
+  <link id="hoja" rel="stylesheet" href="css/estilos.css" disabled>
+</head>
+<body>
+  <h1>La Cripta del Código</h1>
+  <p>Un caballero. Una cripta. Mil formas de morir.</p>
+  <button>Jugar</button>
+  <button>Opciones</button>
+
+  <!-- El interruptor de la demo (estilos propios, igual con o sin CSS) -->
+  <button id="interruptor" type="button" aria-pressed="false"
+    style="all: unset; position: fixed; right: 24px; bottom: 24px; display: flex; gap: 10px; align-items: center;
+           padding: 10px 16px 10px 10px; background: #fff; color: #1b1b1b; font: 700 18px/1 Arial, sans-serif;
+           box-shadow: 0 6px 20px #0005; cursor: pointer;">
+    <span id="riel" style="width: 52px; height: 28px; background: #bbb; position: relative; transition: background .2s;">
+      <span id="perilla" style="position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; background: #fff;
+            transition: left .2s;"></span>
+    </span>
+    <span id="rotulo">CSS: NO</span>
+  </button>
+  <script>
+    const hoja = document.getElementById('hoja');
+    document.getElementById('interruptor').addEventListener('click', (e) => {
+      hoja.disabled = !hoja.disabled;
+      const on = !hoja.disabled;
+      e.currentTarget.setAttribute('aria-pressed', on);
+      document.getElementById('riel').style.background = on ? '#ef315b' : '#bbb';
+      document.getElementById('perilla').style.left = on ? '27px' : '3px';
+      document.getElementById('rotulo').textContent = on ? 'CSS: SÍ' : 'CSS: NO';
+    });
+  </script>
+</body>
+</html>

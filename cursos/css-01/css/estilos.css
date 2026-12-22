@@ -1,0 +1,26 @@
+/* La Cripta del Código: estilos de la pantalla de título */
+body {
+  background-color: #120c18;
+  color: #f3e6c8;
+  font-family: Georgia, serif;
+  text-align: center;
+}
+
+h1 {
+  font-size: 64px;
+  color: #ff9a3c;
+}
+
+p {
+  font-size: 22px;
+  color: #c9b38a;
+}
+
+button {
+  font-family: Georgia, serif;
+  font-size: 22px;
+  color: #f3e6c8;
+  background-color: #2a1810;
+  border: 2px solid #a8742c;
+  padding: 12px 32px;
+}

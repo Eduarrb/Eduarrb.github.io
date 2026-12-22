@@ -1,0 +1,17 @@
+/* Paso 2: + el título y el texto */
+body {
+  background-color: #120c18;
+  color: #f3e6c8;
+  font-family: Georgia, serif;
+  text-align: center;
+}
+
+h1 {
+  font-size: 64px;
+  color: #ff9a3c;
+}
+
+p {
+  font-size: 22px;
+  color: #c9b38a;
+}

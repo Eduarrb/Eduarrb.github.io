@@ -1,0 +1,7 @@
+/* Paso 1: el fondo y la letra de toda la página */
+body {
+  background-color: #120c18;
+  color: #f3e6c8;
+  font-family: Georgia, serif;
+  text-align: center;
+}
