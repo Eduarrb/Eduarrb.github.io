@@ -6,11 +6,33 @@
   <title>La Cripta del Código (taller)</title>
   <!-- Para grabar los clips: la hoja de estilos se cambia desde demo.json -->
   <link id="hoja" rel="stylesheet">
+  <style>
+    /* Solo la demo: cada cambio entra con un fundido suave */
+    ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 1s; animation-timing-function: cubic-bezier(.65,0,.35,1); }
+    /* Cada elemento se desliza y crece hasta su nuevo lugar (en vez de un fundido de toda la página) */
+    h1 { view-transition-name: titulo; }
+    p { view-transition-name: lema; }
+    button:nth-of-type(1) { view-transition-name: jugar; }
+    button:nth-of-type(2) { view-transition-name: opciones; }
+  </style>
 </head>
 <body>
   <h1>La Cripta del Código</h1>
   <p>Un caballero. Una cripta. Mil formas de morir.</p>
   <button>Jugar</button>
   <button>Opciones</button>
+  <script>
+    // Para grabar los clips: cambia la hoja o agrega/quita una regla con un fundido (View Transitions)
+    const hoja = document.getElementById('hoja');
+    const conFundido = (fn) => (document.startViewTransition ? document.startViewTransition(fn) : fn());
+    const esperarHoja = async () => { for (let i = 0; i < 50 && !hoja.sheet; i++) await new Promise((r) => setTimeout(r, 20)); };
+    window.ponerHoja = (href) => conFundido(async () => {
+      await new Promise((r) => { hoja.onload = r; hoja.href = href; setTimeout(r, 1000); });
+    });
+    window.ponerRegla = (id, css) => conFundido(() => {
+      const s = document.createElement('style'); s.id = id; s.textContent = css; document.head.append(s);
+    });
+    window.quitarRegla = (id) => conFundido(() => document.getElementById(id)?.remove());
+  </script>
 </body>
 </html>
