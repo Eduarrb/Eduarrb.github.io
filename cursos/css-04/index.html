@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Cripta del Código: prueba las fuentes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Solo la demo: más fuentes para comparar (la lección usa Cinzel y Press Start 2P) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;900&family=Press+Start+2P&family=MedievalSharp&family=Pirata+One&family=Creepster&display=swap">
+  <link rel="stylesheet" href="css/paso1.css">
+  <style id="demo">
+    h1 { transition: color .3s; min-height: 2.3em; display: grid; place-items: center; margin: 40px auto 10px; max-width: 760px; }
+    #panel { position: fixed; right: 28px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column;
+      gap: 10px; padding: 16px; background: #fff; box-shadow: 0 8px 26px #0006; text-align: left; z-index: 2; }
+    #panel p { margin: 0 0 4px; font: 800 13px/1 Arial, sans-serif; letter-spacing: 2px; color: #1b1b1b; font-style: normal;
+      border-left: 4px solid #7657e8; padding-left: 8px; }
+    #panel button { all: unset; padding: 9px 14px; cursor: pointer; font-size: 19px; line-height: 1.1; color: #1b1b1b; background: #eee;
+      transition: background .2s, color .2s; }
+    #panel button[aria-pressed="true"] { background: #7657e8; color: #fff; }
+
+
+    @media (orientation: landscape) { body { padding-right: 270px; } }
+    @media (orientation: portrait) {
+      #panel { top: auto; bottom: 40px; left: 20px; right: 20px; transform: none; flex-flow: row wrap; justify-content: center; }
+      #panel p { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <h1>La Cripta del Código</h1>
+  <p>Un caballero. Una cripta. Mil formas de morir.</p>
+  <button>Jugar</button>
+  <button>Opciones</button>
+
+  <div id="panel">
+    <p>FUENTE DEL TÍTULO</p>
+    <button type="button" aria-pressed="true" data-f="Georgia, serif" style="font-family: Georgia, serif">Georgia</button>
+    <button type="button" aria-pressed="false" data-f="'Creepster', cursive" style="font-family: 'Creepster', cursive">Creepster</button>
+    <button type="button" aria-pressed="false" data-f="'Pirata One', cursive" style="font-family: 'Pirata One', cursive">Pirata One</button>
+    <button type="button" aria-pressed="false" data-f="'Press Start 2P', monospace" style="font-family: 'Press Start 2P', monospace; font-size: 13px">Press Start 2P</button>
+    <button type="button" aria-pressed="false" data-f="'MedievalSharp', cursive" style="font-family: 'MedievalSharp', cursive">MedievalSharp</button>
+    <button type="button" aria-pressed="false" data-f="'Cinzel', serif" data-peso="900" style="font-family: 'Cinzel', serif; font-weight: 900">Cinzel</button>
+  </div>
+  <script>
+    const h1 = document.querySelector('h1');
+    const botones = [...document.querySelectorAll('#panel button')];
+    for (const b of botones) b.addEventListener('click', () => {
+      botones.forEach((x) => x.setAttribute('aria-pressed', x === b));
+      const cambiar = () => { h1.style.fontFamily = b.dataset.f; h1.style.fontWeight = b.dataset.peso || ''; };
+      document.startViewTransition ? document.startViewTransition(cambiar) : cambiar();
+    });
+  </script>
+  <p style="position:fixed;left:0;right:0;bottom:8px;margin:0;font:14px Arial,sans-serif;color:#c9b38a"><a href="titulo.html" style="color:#ff9a3c">Ver la pantalla terminada</a> · Curso de CSS #4 · Eduardo Arroyo</p>
+</body>
+</html>

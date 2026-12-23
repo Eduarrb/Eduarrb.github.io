@@ -1,0 +1,26 @@
+/* Paso 1: la pantalla de la lección 1, con las fuentes que ya trae la computadora */
+body {
+  background-color: #120c18;
+  color: #f3e6c8;
+  font-family: Georgia, 'Times New Roman', serif;
+  text-align: center;
+}
+
+h1 {
+  font-size: 4rem;
+  color: #ff9a3c;
+}
+
+p {
+  font-size: 1.4rem;
+  color: #c9b38a;
+}
+
+button {
+  font-family: Georgia, serif;
+  font-size: 1.3rem;
+  color: #f3e6c8;
+  background-color: #2a1810;
+  border: 2px solid #a8742c;
+  padding: 12px 32px;
+}

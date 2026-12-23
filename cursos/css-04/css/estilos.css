@@ -1,0 +1,33 @@
+/* La Cripta del Código: la pantalla de título, con su fuente épica */
+body {
+  background-color: #120c18;
+  color: #f3e6c8;
+  font-family: Georgia, 'Times New Roman', serif;
+  text-align: center;
+}
+
+h1 {
+  font-family: 'Cinzel', serif;
+  font-weight: 900;
+  font-size: 4rem;
+  color: #ff9a3c;
+  text-transform: uppercase;
+  letter-spacing: 6px;
+  line-height: 1.1;
+}
+
+p {
+  font-size: 1.4rem;
+  font-style: italic;
+  color: #c9b38a;
+  letter-spacing: 1px;
+}
+
+button {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.9rem;
+  color: #f3e6c8;
+  background-color: #2a1810;
+  border: 2px solid #a8742c;
+  padding: 16px 24px;
+}
