@@ -1,0 +1,14 @@
+/* Paso 1: la página (de la lección 1) y las listas sin viñetas */
+body {
+  background-color: #120c18;
+  color: #f3e6c8;
+  font-family: Georgia, serif;
+  text-align: center;
+}
+
+ul {
+  width: 420px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}

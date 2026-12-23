@@ -1,0 +1,35 @@
+/* Paso 3: + selectores de clase, un color por tipo de objeto */
+body {
+  background-color: #120c18;
+  color: #f3e6c8;
+  font-family: Georgia, serif;
+  text-align: center;
+}
+
+ul {
+  width: 420px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  font-size: 22px;
+  background-color: #2a1810;
+  border: 2px solid #5a4632;
+  border-left-width: 12px;
+  padding: 10px 16px;
+  margin-bottom: 10px;
+}
+
+.arma {
+  border-color: #e2554f;
+}
+
+.pocion {
+  border-color: #4fc36b;
+}
+
+.llave {
+  border-color: #e8b53a;
+}
