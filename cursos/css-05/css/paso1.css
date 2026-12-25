@@ -1,0 +1,29 @@
+/* La Cripta del Código: la caja de diálogo del Guardián (paso 1: sin espacio) */
+body {
+  background-color: #120c18;
+  color: #f3e6c8;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.dialogo {
+  width: 640px;
+  background-color: #2a1810;
+}
+
+.nombre {
+  font-family: 'Cinzel', serif;
+  color: #ff9a3c;
+  font-size: 1.4rem;
+}
+
+.texto {
+  font-size: 1.3rem;
+  line-height: 1.5;
+}
+
+.opcion {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.8rem;
+  color: #f3e6c8;
+  background-color: #120c18;
+}

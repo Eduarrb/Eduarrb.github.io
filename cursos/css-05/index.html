@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El modelo de caja · Curso CSS #5 · Eduardo Arroyo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;900&family=Press+Start+2P&display=swap">
+  <link id="hoja" rel="stylesheet" href="css/estilos.css">
+  <style id="demo">
+    /* Solo la demo: cada cambio entra suave, lo que cambia se marca y las capas se pueden ver */
+    .dialogo, .opcion, .nombre, .texto { transition: padding .9s, border-width .9s, margin .9s, width .9s; }
+    .marcado { animation: marcar 1.4s ease-out; }
+    @keyframes marcar {
+      0% { outline: 3px solid #fff0; outline-offset: 16px; }
+      25% { outline: 3px solid #fff; outline-offset: 6px; }
+      70% { outline: 3px solid #fff; outline-offset: 6px; }
+      100% { outline: 3px solid #fff0; outline-offset: 6px; }
+    }
+    #capas, #regla { position: fixed; inset: 0; pointer-events: none; z-index: 10; }
+    #capas div { position: fixed; box-sizing: border-box; transition: opacity .5s; }
+    #capas .etq, #regla .etq {
+      position: fixed; font: bold 15px/1 'Press Start 2P', monospace; padding: 6px 8px; color: #1b1b1b; white-space: nowrap;
+    }
+    #capas .leyenda { position: fixed; left: 0; right: 0; bottom: 18px; display: flex; justify-content: center; gap: 14px; }
+    #capas .leyenda .etq { position: static; }
+    #regla .linea { position: fixed; height: 4px; background: #fff; }
+    #regla .linea::before, #regla .linea::after { content: ''; position: absolute; top: -10px; width: 4px; height: 24px; background: #fff; }
+    #regla .linea::before { left: 0; } #regla .linea::after { right: 0; }
+    #regla .etq { background: #fff; font-size: 17px; }
+    body { padding-top: 175px; }
+    #panel { position: fixed; top: 0; left: 0; right: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+      padding: 12px; background: #0b0710; font: 12px/1 'Press Start 2P', monospace; }
+    #panel button { font: inherit; color: #f3e6c8; background: #2a1810; border: 2px solid #a8742c; padding: 10px 12px; cursor: pointer; }
+    #panel button.activo { background: #a8742c; color: #120c18; }
+    #panel .sep { width: 100%; height: 0; }
+  </style>
+</head>
+<body>
+  <div id="panel">
+    <button data-hoja="paso1">1. Sin espacio</button>
+    <button data-hoja="paso2">2. + padding</button>
+    <button data-hoja="paso3">3. + border</button>
+    <button data-hoja="paso4">4. + margin</button>
+    <button data-hoja="estilos">5. + box-sizing</button>
+    <span class="sep"></span>
+    <button id="verCapas">Ver capas</button>
+    <button id="medir">Medir ancho</button>
+  </div>
+  <section class="dialogo">
+    <h2 class="nombre">El Guardián</h2>
+    <p class="texto">Nadie ha salido vivo de esta cripta. ¿Seguro que quieres entrar, caballero?</p>
+    <button class="opcion">Entrar</button>
+    <button class="opcion">Huir</button>
+  </section>
+  <div id="capas"></div>
+  <div id="regla"></div>
+  <script>
+    // Para grabar los clips: cambia la hoja, agrega o quita reglas, marca lo que cambia,
+    // muestra las capas de la caja (como las herramientas del navegador) y mide su ancho real.
+    const hoja = document.getElementById('hoja');
+    const esperar = (link) => new Promise((r) => { link.onload = r; setTimeout(r, 1500); });
+    window.ponerHoja = async (href) => { const l = esperar(hoja); hoja.href = href; await l; };
+    window.ponerRegla = (id, css) => { const s = document.createElement('style'); s.id = id; s.textContent = css; document.head.append(s); };
+    window.quitarRegla = (id) => document.getElementById(id)?.remove();
+    window.marcar = (selector) => document.querySelectorAll(selector).forEach((el) => {
+      el.classList.remove('marcado'); void el.offsetWidth; el.classList.add('marcado');
+    });
+
+    // Capas: margin (naranja), border (amarillo), padding (verde) y contenido (azul), con sus nombres
+    const COLORES = { margin: '#f9b46b99', border: '#ffd84ddd', padding: '#a6d36b99', contenido: '#6bb7e0' };
+    let capasDe = null, soloCapas = null;
+    window.capas = (selector, solo = null) => { capasDe = selector; soloCapas = solo; };
+    window.sinCapas = () => { capasDe = null; };
+    let reglaDe = null;
+    window.regla = (selector) => { reglaDe = selector; };
+    window.sinRegla = () => { reglaDe = null; };
+
+    const px = (v) => parseFloat(v) || 0;
+    // Con el zoom del navegador (Ctrl +), las medidas de getBoundingClientRect ya vienen agrandadas: se deshace
+    const caja = (el) => {
+      const z = parseFloat(document.documentElement.style.zoom) || 1, r = el.getBoundingClientRect();
+      return { left: r.left / z, top: r.top / z, width: r.width / z, height: r.height / z };
+    };
+    function dibujarCapas() {
+      const cont = document.getElementById('capas');
+      cont.innerHTML = '';
+      if (!capasDe) return;
+      const el = document.querySelector(capasDe);
+      const r = caja(el), s = getComputedStyle(el);
+      const m = ['Top', 'Right', 'Bottom', 'Left'].map((l) => px(s['margin' + l]));
+      const b = ['Top', 'Right', 'Bottom', 'Left'].map((l) => px(s['border' + l + 'Width']));
+      const p = ['Top', 'Right', 'Bottom', 'Left'].map((l) => px(s['padding' + l]));
+      const cajas = {
+        margin: [r.left - m[3], r.top - m[0], r.width + m[1] + m[3], r.height + m[0] + m[2]],
+        border: [r.left, r.top, r.width, r.height],
+        padding: [r.left + b[3], r.top + b[0], r.width - b[1] - b[3], r.height - b[0] - b[2]],
+        contenido: [r.left + b[3] + p[3], r.top + b[0] + p[0], r.width - b[1] - b[3] - p[1] - p[3], r.height - b[0] - b[2] - p[0] - p[2]],
+      };
+      // Cada capa es un anillo con su grosor real (como las herramientas del navegador); el contenido, un recuadro
+      const grosor = { margin: m, border: b, padding: p };
+      for (const [nombre, [x, y, w, h]] of Object.entries(cajas)) {
+        if (soloCapas && !soloCapas.includes(nombre)) continue;
+        const d = document.createElement('div');
+        Object.assign(d.style, { left: x + 'px', top: y + 'px', width: Math.max(w, 0) + 'px', height: Math.max(h, 0) + 'px' });
+        if (grosor[nombre]) {
+          d.style.borderStyle = 'solid'; d.style.borderColor = COLORES[nombre];
+          d.style.borderWidth = grosor[nombre].map((g) => g + 'px').join(' ');
+        } else {
+          d.style.background = '#6bb7e033'; d.style.outline = '3px dashed #6bb7e0';
+        }
+        cont.append(d);
+      }
+      // Leyenda abajo, en fila
+      const ley = document.createElement('div');
+      ley.className = 'leyenda';
+      for (const nombre of Object.keys(cajas)) {
+        if (soloCapas && !soloCapas.includes(nombre)) continue;
+        const e = document.createElement('span');
+        e.className = 'etq'; e.textContent = nombre; e.style.background = COLORES[nombre].slice(0, 7);
+        ley.append(e);
+      }
+      cont.append(ley);
+    }
+    function dibujarRegla() {
+      const cont = document.getElementById('regla');
+      cont.innerHTML = '';
+      if (!reglaDe) return;
+      const r = caja(document.querySelector(reglaDe));
+      const l = document.createElement('div');
+      l.className = 'linea';
+      Object.assign(l.style, { left: r.left + 'px', top: (r.top - 26) + 'px', width: r.width + 'px' });
+      const e = document.createElement('div');
+      e.className = 'etq'; e.textContent = `ancho real: ${Math.round(r.width)}px`;
+      Object.assign(e.style, { left: (r.left + r.width / 2 - 150) + 'px', top: (r.top - 66) + 'px' });
+      cont.append(l, e);
+    }
+    // Panel: elegir el paso, prender las capas y la regla
+    const botones = [...document.querySelectorAll('[data-hoja]')];
+    botones.forEach((b) => b.onclick = () => {
+      ponerHoja(`css/${b.dataset.hoja}.css`);
+      botones.forEach((x) => x.classList.toggle('activo', x === b));
+    });
+    document.getElementById('verCapas').onclick = (e) => {
+      const on = e.target.classList.toggle('activo'); on ? capas('.dialogo') : sinCapas();
+    };
+    document.getElementById('medir').onclick = (e) => {
+      const on = e.target.classList.toggle('activo'); on ? regla('.dialogo') : sinRegla();
+    };
+    botones[4].click();
+    // En el celular, la caja de 640px no cabe: se aleja todo, como con el zoom del navegador
+    if (innerWidth < 760) document.documentElement.style.zoom = String(innerWidth / 760);
+    (function cuadro() { dibujarCapas(); dibujarRegla(); requestAnimationFrame(cuadro); })();
+  </script>
+</body>
+</html>
