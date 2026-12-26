@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventario con display · Curso CSS #7 · Eduardo Arroyo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;900&family=Press+Start+2P&display=swap">
+  <link id="hoja" rel="stylesheet" href="css/estilos.css">
+  <style id="demo">
+    /* Solo la demo: lo que cambia se marca, las cajas se pueden ver (block o inline) y un rótulo abajo */
+    .marcado { animation: marcar 1.4s ease-out; }
+    @keyframes marcar {
+      0% { outline: 3px solid #fff0; outline-offset: 14px; }
+      25% { outline: 3px solid #fff; outline-offset: 5px; }
+      70% { outline: 3px solid #fff; outline-offset: 5px; }
+      100% { outline: 3px solid #fff0; outline-offset: 5px; }
+    }
+    .ver-cajas .titulo, .ver-cajas .aviso { outline: 3px dashed #6bb7e0; }
+    .ver-cajas strong, .ver-cajas .objeto { outline: 3px dashed #ffd84d; }
+    #etiqueta { position: fixed; left: 0; right: 0; bottom: 22px; display: flex; justify-content: center; gap: 12px; pointer-events: none; }
+    #etiqueta span { font: 15px/1 'Press Start 2P', monospace; background: #fff; color: #1b1b1b; padding: 9px 12px; }
+    #etiqueta:empty { display: none; }
+    body { padding-top: 120px !important; }
+    #panel { position: fixed; top: 0; left: 0; right: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+      padding: 12px; background: #0b0710; font: 12px/1 'Press Start 2P', monospace; }
+    #panel button { font: inherit; color: #f3e6c8; background: #2a1810; border: 2px solid #a8742c; padding: 10px 12px; cursor: pointer; }
+    #panel button.activo { background: #a8742c; color: #120c18; }
+    #panel .sep { width: 100%; height: 0; }
+    @media (max-width: 760px) { body { padding-top: 190px !important; } }
+  </style>
+</head>
+<body>
+  <div id="panel">
+    <button data-hoja="paso1">1. inline</button>
+    <button data-hoja="paso2">2. block</button>
+    <button data-hoja="paso3">3. inline-block</button>
+    <button data-hoja="paso4">4. + icono</button>
+    <button data-hoja="estilos">5. + display none</button>
+    <span class="sep"></span>
+    <button id="cajas">Ver cajas</button>
+  </div>
+  <section class="mochila">
+    <h1 class="titulo">Inventario</h1>
+    <p class="aviso">Tienes <strong>4 objetos</strong>. Elige uno para usarlo.</p>
+    <span class="objeto"><span class="icono">🗡️</span> Espada</span>
+    <span class="objeto"><span class="icono">🛡️</span> Escudo</span>
+    <span class="objeto"><span class="icono">🧪</span> Poción</span>
+    <span class="objeto"><span class="icono">🗝️</span> Llave</span>
+    <span class="objeto secreto"><span class="icono">💎</span> Gema</span>
+  </section>
+  <div id="etiqueta"></div>
+  <script>
+    // Para grabar los clips: cambia la hoja, agrega o quita reglas, marca lo que cambia,
+    // muestra las cajas (azul = block, amarillo = inline) y rótulos abajo
+    const hoja = document.getElementById('hoja');
+    const esperar = (link) => new Promise((r) => { link.onload = r; setTimeout(r, 1500); });
+    window.ponerHoja = async (href) => { const l = esperar(hoja); hoja.href = href; await l; };
+    window.ponerRegla = (id, css) => { quitarRegla(id); const s = document.createElement('style'); s.id = id; s.textContent = css; document.head.append(s); };
+    window.quitarRegla = (id) => document.getElementById(id)?.remove();
+    window.marcar = (selector) => document.querySelectorAll(selector).forEach((el) => {
+      el.classList.remove('marcado'); void el.offsetWidth; el.classList.add('marcado');
+    });
+    window.verCajas = (si = true) => document.body.classList.toggle('ver-cajas', si);
+    window.rotulo = (...textos) => {
+      const e = document.getElementById('etiqueta'); e.innerHTML = '';
+      for (const [t, color] of textos.map((x) => (Array.isArray(x) ? x : [x, '#fff']))) {
+        if (!t) continue;
+        const s = document.createElement('span'); s.textContent = t; s.style.background = color; e.append(s);
+      }
+    };
+    const botones = [...document.querySelectorAll('[data-hoja]')];
+    botones.forEach((b) => b.onclick = () => {
+      ponerHoja(`css/${b.dataset.hoja}.css`); marcar('.objeto');
+      botones.forEach((x) => x.classList.toggle('activo', x === b));
+    });
+    botones[botones.length - 1].classList.add('activo');
+    document.getElementById('cajas').onclick = (e) => verCajas(e.target.classList.toggle('activo'));
+    if (innerWidth < 760) document.documentElement.style.zoom = String(innerWidth / 760);
+  </script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+/* La Cripta del Código: las cartas de personaje (paso 4: brillo de la carta legendaria) */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #120c18;
+  color: #f3e6c8;
+  font-family: Georgia, 'Times New Roman', serif;
+  margin: 0;
+  padding: 40px 0;
+}
+
+.titulo {
+  font-family: 'Cinzel', serif;
+  color: #ff9a3c;
+  text-align: center;
+  margin: 0 0 32px;
+}
+
+.mesa {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+}
+
+.carta {
+  width: 220px;
+  padding: 24px;
+  text-align: center;
+  background-color: #2a1d3a;
+  border: 3px solid #a8742c;
+  border-radius: 16px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.6);
+}
+
+.retrato {
+  width: 110px;
+  height: 110px;
+  margin: 0 auto 16px;
+  font-size: 64px;
+  line-height: 110px;
+  background-color: #120c18;
+  border: 3px solid #a8742c;
+  border-radius: 50%;
+}
+
+.nombre {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.9rem;
+  margin: 0 0 12px;
+}
+
+.datos {
+  margin: 0;
+}
+
+.legendaria {
+  border-color: #ffd84d;
+  box-shadow: 0 0 32px #ffd84d, 0 12px 24px rgba(0, 0, 0, 0.6);
+}

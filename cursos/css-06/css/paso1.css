@@ -1,0 +1,53 @@
+/* La Cripta del Código: las cartas de personaje (paso 1: sin estilo de carta: esquinas rectas, sin sombra, fondo plano) */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #120c18;
+  color: #f3e6c8;
+  font-family: Georgia, 'Times New Roman', serif;
+  margin: 0;
+  padding: 40px 0;
+}
+
+.titulo {
+  font-family: 'Cinzel', serif;
+  color: #ff9a3c;
+  text-align: center;
+  margin: 0 0 32px;
+}
+
+.mesa {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+}
+
+.carta {
+  width: 220px;
+  padding: 24px;
+  text-align: center;
+  background-color: #2a1d3a;
+  border: 3px solid #a8742c;
+}
+
+.retrato {
+  width: 110px;
+  height: 110px;
+  margin: 0 auto 16px;
+  font-size: 64px;
+  line-height: 110px;
+  background-color: #120c18;
+  border: 3px solid #a8742c;
+}
+
+.nombre {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.9rem;
+  margin: 0 0 12px;
+}
+
+.datos {
+  margin: 0;
+}

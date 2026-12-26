@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cartas de personaje · Curso CSS #6 · Eduardo Arroyo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;900&family=Press+Start+2P&display=swap">
+  <link id="hoja" rel="stylesheet" href="css/estilos.css">
+  <style id="demo">
+    /* Solo la demo: cada cambio entra suave y lo que cambia se marca */
+    .carta, .retrato { transition: border-radius .9s, box-shadow .9s, border-color .9s; }
+    .marcado { animation: marcar 1.4s ease-out; }
+    @keyframes marcar {
+      0% { outline: 3px solid #fff0; outline-offset: 18px; }
+      25% { outline: 3px solid #fff; outline-offset: 8px; }
+      70% { outline: 3px solid #fff; outline-offset: 8px; }
+      100% { outline: 3px solid #fff0; outline-offset: 8px; }
+    }
+    #etiqueta { position: fixed; left: 0; right: 0; bottom: 22px; text-align: center; pointer-events: none; }
+    #etiqueta span { font: 15px/1 'Press Start 2P', monospace; background: #fff; color: #1b1b1b; padding: 9px 12px; }
+    #etiqueta:empty { display: none; }
+    body { padding-top: 120px !important; }
+    #panel { position: fixed; top: 0; left: 0; right: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+      padding: 12px; background: #0b0710; font: 12px/1 'Press Start 2P', monospace; }
+    #panel button { font: inherit; color: #f3e6c8; background: #2a1810; border: 2px solid #a8742c; padding: 10px 12px; cursor: pointer; }
+    #panel button.activo { background: #a8742c; color: #120c18; }
+    #panel .sep { width: 100%; height: 0; }
+    @media (max-width: 760px) { .mesa { flex-direction: column; align-items: center; } body { padding-top: 215px !important; } }
+  </style>
+</head>
+<body>
+  <div id="panel">
+    <button data-hoja="paso1">1. Plana</button>
+    <button data-hoja="paso2">2. + border-radius</button>
+    <button data-hoja="paso3">3. + box-shadow</button>
+    <button data-hoja="paso4">4. + brillo</button>
+    <button data-hoja="estilos">5. + degradados</button>
+  </div>
+  <h1 class="titulo">Elige tu personaje</h1>
+  <main class="mesa">
+    <article class="carta guerrero">
+      <div class="retrato">🛡️</div>
+      <h2 class="nombre">Guerrero</h2>
+      <p class="datos">❤️ 120 · ⚔️ 18</p>
+    </article>
+    <article class="carta maga legendaria">
+      <div class="retrato">🔮</div>
+      <h2 class="nombre">Maga</h2>
+      <p class="datos">❤️ 80 · ✨ 30</p>
+    </article>
+    <article class="carta arquero">
+      <div class="retrato">🏹</div>
+      <h2 class="nombre">Arquero</h2>
+      <p class="datos">❤️ 95 · 🎯 22</p>
+    </article>
+  </main>
+  <div id="etiqueta"></div>
+  <script>
+    // Para grabar los clips: cambia la hoja, agrega o quita reglas, marca lo que cambia y muestra un rótulo abajo
+    const hoja = document.getElementById('hoja');
+    const esperar = (link) => new Promise((r) => { link.onload = r; setTimeout(r, 1500); });
+    window.ponerHoja = async (href) => { const l = esperar(hoja); hoja.href = href; await l; };
+    window.ponerRegla = (id, css) => { quitarRegla(id); const s = document.createElement('style'); s.id = id; s.textContent = css; document.head.append(s); };
+    window.quitarRegla = (id) => document.getElementById(id)?.remove();
+    window.marcar = (selector) => document.querySelectorAll(selector).forEach((el) => {
+      el.classList.remove('marcado'); void el.offsetWidth; el.classList.add('marcado');
+    });
+    window.rotulo = (texto) => {
+      const e = document.getElementById('etiqueta'); e.innerHTML = '';
+      if (texto) { const s = document.createElement('span'); s.textContent = texto; e.append(s); }
+    };
+    const botones = [...document.querySelectorAll('[data-hoja]')];
+    botones.forEach((b) => b.onclick = () => {
+      ponerHoja(`css/${b.dataset.hoja}.css`); marcar('.carta');
+      botones.forEach((x) => x.classList.toggle('activo', x === b));
+    });
+    botones[botones.length - 1].classList.add('activo');
+  </script>
+</body>
+</html>
