@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reto #6: ¿Barajar con sort es justo?</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: system-ui, sans-serif; color: #f5ecd7;
+      background: radial-gradient(circle at 50% 35%, #2b2235 0%, #120e18 70%);
+    }
+    main { text-align: center; padding: 1rem; }
+    h1 { font-size: 1.5rem; margin: 0 0 .3em; }
+    .sub { margin: 0 0 1rem; opacity: .75; }
+    .lado { display: flex; gap: 36px; justify-content: center; flex-wrap: wrap; }
+    h2 { font: 700 .95rem ui-monospace, Consolas, monospace; margin: 0 0 .5rem; }
+    .mal h2 { color: #ff8a8a; } .bien h2 { color: #a3e635; }
+    .tabla { display: grid; grid-template-columns: repeat(8, 38px); gap: 3px; }
+    .tabla span { height: 38px; display: grid; place-items: center; font: 700 .7rem system-ui; border-radius: 4px; color: #120e18; }
+    .nota { margin-top: .6rem; font-weight: 800; }
+    .mal .nota { color: #ff8a8a; } .bien .nota { color: #a3e635; }
+    .pie { margin-top: 1rem; opacity: .8; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>¿Dónde termina cada carta?</h1>
+    <p class="sub">Fila = dónde empezó · Columna = dónde terminó · Justo = 12,5 % en cada casilla</p>
+    <div class="lado">
+      <div class="mal"><h2>sort(() =&gt; Math.random() - 0.5)</h2><div class="tabla" id="mal"></div><p class="nota" id="notaMal"></p></div>
+      <div class="bien"><h2>Fisher-Yates</h2><div class="tabla" id="bien"></div><p class="nota" id="notaBien"></p></div>
+    </div>
+    <p class="pie">Barajadas: <b id="total">0</b></p>
+  </main>
+  <script type="module">
+    import { barajar } from './juego.js';
+    const N = 8;
+    const conSort = (l) => [...l].sort(() => Math.random() - 0.5);
+    const conFY = (l) => barajar(l);
+    const tablas = { mal: crear('mal'), bien: crear('bien') };
+    const cuentas = { mal: vacia(), bien: vacia() };
+    let total = 0;
+    function vacia() { return Array.from({ length: N }, () => Array(N).fill(0)); }
+    function crear(id) {
+      const t = document.getElementById(id);
+      return Array.from({ length: N * N }, () => t.appendChild(document.createElement('span')));
+    }
+    // Color: verde cerca de 12,5 %; rojo si se aleja
+    function color(p) {
+      const d = Math.min(1, Math.abs(p - 12.5) / 12.5);
+      return `hsl(${90 - 90 * d} 75% ${62 - 12 * d}%)`;
+    }
+    function pintar() {
+      for (const k of ['mal', 'bien']) {
+        let peor = 0;
+        cuentas[k].forEach((fila, a) => fila.forEach((v, b) => {
+          const p = total ? (100 * v) / total : 12.5;
+          peor = Math.max(peor, Math.abs(p - 12.5));
+          const c = tablas[k][a * N + b];
+          c.textContent = total ? Math.round(p) : '';
+          c.style.background = total ? color(p) : '#3b3048';
+        }));
+        document.getElementById(k === 'mal' ? 'notaMal' : 'notaBien').textContent =
+          total ? (peor > 4 ? '❌ No es justo' : '✅ Justo') : '';
+      }
+      document.getElementById('total').textContent = total.toLocaleString('es');
+    }
+    const lista = [...Array(N).keys()];
+    function tanda(n) {
+      for (let i = 0; i < n; i++) {
+        conSort(lista).forEach((c, lugar) => cuentas.mal[c][lugar]++);
+        conFY(lista).forEach((c, lugar) => cuentas.bien[c][lugar]++);
+        total++;
+      }
+      pintar();
+    }
+    pintar();
+    // Para el video: empieza a barajar y va cada vez más rápido
+    let reloj = null;
+    window.empezar = () => { let n = 5; reloj ??= setInterval(() => { tanda(n); n = Math.min(2000, Math.ceil(n * 1.25)); }, 120); };
+    window.parar = () => { clearInterval(reloj); reloj = null; };
+    if (!new URLSearchParams(location.search).has('quieto')) setTimeout(window.empezar, 800);
+  </script>
+</body>
+</html>
