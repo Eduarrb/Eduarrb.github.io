@@ -1,0 +1,75 @@
+/* Paso 2: display: flex, en fila */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #120c18;
+  color: #f3e6c8;
+  font-family: Georgia, 'Times New Roman', serif;
+  margin: 0;
+}
+
+.escena {
+  padding: 36px 20px 0;
+  text-align: center;
+}
+
+.escena h1 {
+  font-family: 'Cinzel', serif;
+  font-weight: 900;
+  color: #ff9a3c;
+  letter-spacing: 2px;
+  margin: 0;
+}
+
+.combate {
+  font-size: 120px;
+  margin: 32px 0 0;
+}
+
+.barra {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 18px 16px 24px;
+  background-color: #1c1226;
+  border-top: 3px solid #4a3560;
+  display: flex;
+}
+
+.habilidad {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  font-size: 34px;
+  line-height: 58px;
+  text-align: center;
+  background-color: #2a1810;
+  border: 3px solid #a8742c;
+  border-radius: 12px;
+}
+
+.ulti {
+  width: 96px;
+  height: 96px;
+  font-size: 52px;
+  line-height: 90px;
+  border-color: #ff9a3c;
+  box-shadow: 0 0 18px #ff9a3c;
+}
+
+.tecla {
+  position: absolute;
+  right: -8px;
+  bottom: -8px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.6rem;
+  line-height: 1;
+  padding: 5px;
+  background-color: #120c18;
+  color: #ffd84d;
+  border: 2px solid #a8742c;
+  border-radius: 6px;
+}

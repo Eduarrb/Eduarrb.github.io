@@ -1,0 +1,102 @@
+/* Paso 3: + el menú en columna, con gap */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #120c18;
+  color: #f3e6c8;
+  font-family: Georgia, 'Times New Roman', serif;
+  margin: 0;
+}
+
+.escena {
+  padding: 36px 20px 0;
+  text-align: center;
+}
+
+.escena h1 {
+  font-family: 'Cinzel', serif;
+  font-weight: 900;
+  color: #ff9a3c;
+  letter-spacing: 2px;
+  margin: 0;
+}
+
+.combate {
+  font-size: 120px;
+  margin: 32px 0 0;
+}
+
+.fondo-pausa {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(10, 6, 14, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.menu {
+  width: 380px;
+  padding: 20px 24px 24px;
+  background-color: #2a1810;
+  border: 3px solid #a8742c;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cabecera h2 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1.1rem;
+  color: #ffd84d;
+  margin: 0;
+}
+
+.cerrar {
+  width: 40px;
+  height: 40px;
+  font-size: 18px;
+  background-color: #120c18;
+  color: #f3e6c8;
+  border: 2px solid #a8742c;
+  border-radius: 10px;
+}
+
+.opcion {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.8rem;
+  padding: 14px;
+  background-color: #120c18;
+  color: #f3e6c8;
+  border: 2px solid #a8742c;
+  border-radius: 10px;
+}
+
+.salir {
+  color: #ff8a8a;
+  border-color: #ef315b;
+}
+
+.volumen {
+  font-size: 22px;
+}
+
+.nivel-volumen {
+  height: 14px;
+  background-color: #120c18;
+  border: 2px solid #a8742c;
+  border-radius: 7px;
+}
+
+.relleno {
+  width: 70%;
+  height: 100%;
+  background-color: #ffd84d;
+  border-radius: 5px;
+}
