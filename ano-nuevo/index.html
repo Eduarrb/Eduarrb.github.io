@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feliz Año Nuevo · Eduardo Arroyo</title>
+  <meta name="description" content="Cuenta regresiva para el Año Nuevo, con un mensaje de Eduardo Arroyo.">
+  <meta property="og:title" content="Cuenta regresiva para el Año Nuevo · Eduardo Arroyo">
+  <style>
+    @font-face { font-family: Montserrat; font-weight: 500; src: url(montserrat-latin-500-normal.woff2) format('woff2'); }
+    @font-face { font-family: Montserrat; font-weight: 800; src: url(montserrat-latin-800-normal.woff2) format('woff2'); }
+    :root { --fondo: #f4f4f4; --tinta: #1b1b1b; --acento: #ef315b; --gris: #6b6b6b; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; }
+    body { background: var(--fondo); color: var(--tinta); font-family: Montserrat, system-ui, sans-serif;
+      min-height: 100vh; display: flex; flex-direction: column; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 28px clamp(20px, 5vw, 64px);
+      border-bottom: 1px solid #dcdcdc; }
+    header img { height: 44px; }
+    .rotulo { font-weight: 800; font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: var(--acento); }
+    main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 48px clamp(20px, 5vw, 64px); }
+    .raya { width: 56px; height: 4px; background: var(--acento); margin-bottom: 22px; }
+    h1 { font-weight: 800; text-transform: uppercase; line-height: .95; letter-spacing: -.02em;
+      font-size: clamp(44px, 9vw, 120px); }
+    h1 span { color: var(--acento); display: block; }
+    .bajada { color: var(--gris); font-weight: 500; font-size: clamp(16px, 2.2vw, 21px); margin-top: 22px; max-width: 640px; }
+    .contador { display: flex; gap: clamp(10px, 2vw, 22px); margin-top: 44px; flex-wrap: wrap; }
+    .caja { background: var(--tinta); color: #fff; min-width: clamp(96px, 20vw, 200px); padding: clamp(16px, 2.5vw, 28px) clamp(14px, 2vw, 26px); }
+    .caja b { display: block; font-weight: 800; font-size: clamp(48px, 10vw, 124px); line-height: 1; font-variant-numeric: tabular-nums; }
+    .caja small { display: block; margin-top: 12px; font-weight: 800; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--acento); }
+    #mensaje { display: none; max-width: 860px; }
+    #mensaje p { font-weight: 500; font-size: clamp(18px, 2.4vw, 24px); line-height: 1.6; margin-top: 18px; }
+    #mensaje .firma { height: 70px; margin-top: 34px; }
+    body.llego #cuenta { display: none; }
+    body.llego #mensaje { display: block; animation: entra 1.2s ease both; }
+    @keyframes entra { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    footer { padding: 22px clamp(20px, 5vw, 64px); border-top: 1px solid #dcdcdc; color: var(--gris); font-size: 14px; font-weight: 500; }
+    footer a { color: var(--tinta); font-weight: 800; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="firma.png" alt="Eduardo Arroyo">
+    <div class="rotulo" id="anio-rotulo">Año Nuevo</div>
+  </header>
+
+  <main>
+    <section id="cuenta">
+      <div class="raya"></div>
+      <h1>Falta poco para<span id="anio-nuevo">el año nuevo</span></h1>
+      <p class="bajada">Cuenta regresiva hasta la medianoche, en tu hora.</p>
+      <div class="contador" aria-live="polite">
+        <div class="caja"><b id="h">00</b><small>Horas</small></div>
+        <div class="caja"><b id="m">00</b><small>Minutos</small></div>
+        <div class="caja"><b id="s">00</b><small>Segundos</small></div>
+      </div>
+    </section>
+
+    <section id="mensaje">
+      <div class="raya"></div>
+      <h1>Feliz<span id="anio-feliz">año nuevo</span></h1>
+      <p>Gracias a todos por sus buenos deseos y por las palabras que me dejaron por la partida de mi padre. Los quiero a todos.</p>
+      <p>Que este año se cumplan los deseos y las metas de todos y todas.</p>
+      <p><b>Que Dios los bendiga.</b></p>
+      <img class="firma" src="firma.png" alt="Eduardo Arroyo">
+    </section>
+  </main>
+
+  <footer>Con cariño, <a href="https://www.youtube.com/@EduardoArroyo">Eduardo Arroyo</a></footer>
+
+  <script>
+    // Medianoche del 1 de enero en la hora de cada visitante. Para probar: ?prueba=10 (10 segundos)
+    const ahora = new Date();
+    const prueba = Number(new URLSearchParams(location.search).get('prueba'));
+    const anio = prueba ? ahora.getFullYear() + 1 : (ahora.getMonth() === 0 && ahora.getDate() <= 1 ? ahora.getFullYear() : ahora.getFullYear() + 1);
+    const meta = prueba ? Date.now() + prueba * 1000 : new Date(anio, 0, 1, 0, 0, 0).getTime();
+    document.getElementById('anio-nuevo').textContent = anio;
+    document.getElementById('anio-feliz').textContent = anio;
+    document.getElementById('anio-rotulo').textContent = 'Año Nuevo ' + anio;
+    const dos = (n) => String(n).padStart(2, '0');
+    const tic = () => {
+      const falta = Math.max(0, Math.ceil((meta - Date.now()) / 1000));
+      document.getElementById('h').textContent = dos(Math.floor(falta / 3600));
+      document.getElementById('m').textContent = dos(Math.floor(falta / 60) % 60);
+      document.getElementById('s').textContent = dos(falta % 60);
+      if (falta === 0) { document.body.classList.add('llego'); document.title = '¡Feliz ' + anio + '! · Eduardo Arroyo'; return; }
+      setTimeout(tic, 1000 - (Date.now() % 1000) + 5);
+    };
+    tic();
+  </script>
+</body>
+</html>
