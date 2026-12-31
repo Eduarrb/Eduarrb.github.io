@@ -1,0 +1,97 @@
+/* Paso 2: + el mapa es una cuadrícula de 5 x 4 (los niveles, en orden) */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #120c18;
+  color: #f3e6c8;
+  font-family: Georgia, 'Times New Roman', serif;
+  margin: 0;
+}
+
+.pantalla {
+  padding: 16px;
+}
+
+.titulo {
+  font-family: 'Cinzel', serif;
+  font-weight: 900;
+  font-size: 1.6rem;
+  color: #ff9a3c;
+  margin: 0;
+}
+
+.mapa {
+  min-height: 360px;
+  padding: 14px;
+  background-color: #1d3324;
+  border: 3px solid #a8742c;
+  border-radius: 14px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 10px;
+  place-items: center;
+}
+
+.nivel {
+  width: 56px;
+  height: 56px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1rem;
+  color: #120c18;
+  border: 3px solid #120c18;
+  border-radius: 50%;
+}
+
+.hecho {
+  background-color: #ffd84d;
+}
+
+.actual {
+  background-color: #ef315b;
+  color: #ffffff;
+  box-shadow: 0 0 18px #ef315b;
+}
+
+.bloqueado {
+  background-color: #5a5266;
+  opacity: 0.7;
+}
+
+.jefe {
+  font-size: 72px;
+  background-color: #3a1424;
+  border: 3px solid #ef315b;
+  border-radius: 14px;
+}
+
+.info {
+  padding: 14px;
+  background-color: #2a1810;
+  border: 3px solid #a8742c;
+  border-radius: 14px;
+}
+
+.info h2 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1rem;
+  color: #ffd84d;
+  margin: 0 0 10px;
+}
+
+.nombre,
+.estrellas {
+  margin: 6px 0;
+}
+
+.jugar {
+  padding: 16px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1rem;
+  color: #120c18;
+  background-color: #ffd84d;
+  border: 3px solid #a8742c;
+  border-radius: 12px;
+}

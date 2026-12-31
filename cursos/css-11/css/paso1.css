@@ -1,0 +1,61 @@
+/* Paso 1: las ranuras son li (bloques): una lista larguísima */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #120c18;
+  color: #f3e6c8;
+  font-family: Georgia, 'Times New Roman', serif;
+  margin: 0;
+}
+
+.inventario {
+  width: 440px;
+  margin: 28px auto;
+  padding: 16px 20px 22px;
+  background-color: #2a1810;
+  border: 3px solid #a8742c;
+  border-radius: 14px;
+}
+
+.inventario h1 {
+  font-family: 'Cinzel', serif;
+  font-weight: 900;
+  font-size: 1.6rem;
+  color: #ff9a3c;
+  text-align: center;
+  margin: 0 0 14px;
+}
+
+.ranuras {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ranura {
+  position: relative;
+  min-height: 72px;
+  font-size: 38px;
+  line-height: 72px;
+  text-align: center;
+  background-color: #120c18;
+  border: 2px solid #6b4a24;
+  border-radius: 10px;
+}
+
+.legendaria {
+  border-color: #ff9a3c;
+  box-shadow: 0 0 16px #ff9a3c;
+}
+
+.cantidad {
+  position: absolute;
+  right: 6px;
+  bottom: 4px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.6rem;
+  line-height: 1;
+  color: #ffd84d;
+}
