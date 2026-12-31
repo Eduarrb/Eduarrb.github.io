@@ -18,23 +18,29 @@
       border-bottom: 1px solid #dcdcdc; }
     header img { height: 44px; }
     .rotulo { font-weight: 800; font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: var(--acento); }
-    main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 48px clamp(20px, 5vw, 64px); }
-    .raya { width: 56px; height: 4px; background: var(--acento); margin-bottom: 22px; }
+    main { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+      padding: 32px clamp(16px, 5vw, 64px); }
+    main section { width: 100%; max-width: 1100px; }
+    .raya { width: 56px; height: 4px; background: var(--acento); margin: 0 auto 22px; }
     h1 { font-weight: 800; text-transform: uppercase; line-height: .95; letter-spacing: -.02em;
-      font-size: clamp(44px, 9vw, 120px); }
+      font-size: clamp(38px, 7.5vw, 100px); }
     h1 span { color: var(--acento); display: block; }
-    .bajada { color: var(--gris); font-weight: 500; font-size: clamp(16px, 2.2vw, 21px); margin-top: 22px; max-width: 640px; }
-    .contador { display: flex; gap: clamp(10px, 2vw, 22px); margin-top: 44px; flex-wrap: wrap; }
-    .caja { background: var(--tinta); color: #fff; min-width: clamp(96px, 20vw, 200px); padding: clamp(16px, 2.5vw, 28px) clamp(14px, 2vw, 26px); }
-    .caja b { display: block; font-weight: 800; font-size: clamp(48px, 10vw, 124px); line-height: 1; font-variant-numeric: tabular-nums; }
-    .caja small { display: block; margin-top: 12px; font-weight: 800; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--acento); }
-    #mensaje { display: none; max-width: 860px; }
+    .bajada { color: var(--gris); font-weight: 500; font-size: clamp(16px, 2.2vw, 21px); margin: 22px auto 0; max-width: 640px; }
+    .contador { display: flex; justify-content: center; align-items: center; gap: clamp(6px, 1.6vw, 18px); margin-top: 44px; }
+    .dos { font-weight: 800; font-size: clamp(32px, 7vw, 90px); color: var(--acento); line-height: 1; padding-bottom: .35em; }
+    .caja { background: var(--tinta); color: #fff; width: clamp(92px, 24vw, 200px); padding-left: 4px !important; padding-right: 4px !important; border-bottom: 4px solid var(--acento); padding: clamp(16px, 2.5vw, 28px) clamp(14px, 2vw, 26px); }
+    .caja b { display: block; font-weight: 800; font-size: clamp(44px, 10vw, 124px); line-height: 1; font-variant-numeric: tabular-nums; }
+    .caja small { display: block; margin-top: 12px; font-weight: 800; font-size: clamp(9px, 2.4vw, 12px); letter-spacing: .18em; text-transform: uppercase; color: var(--acento); }
+    #mensaje { display: none; max-width: 820px; }
     #mensaje p { font-weight: 500; font-size: clamp(18px, 2.4vw, 24px); line-height: 1.6; margin-top: 18px; }
     #mensaje .firma { height: 70px; margin-top: 34px; }
+    #mensaje .bendiga { color: var(--acento); font-weight: 800; text-transform: uppercase; letter-spacing: .12em; font-size: clamp(16px, 2vw, 20px); }
+    .caja b.late { animation: late .35s ease; }
+    @keyframes late { from { transform: scale(1.08); } to { transform: none; } }
     body.llego #cuenta { display: none; }
     body.llego #mensaje { display: block; animation: entra 1.2s ease both; }
     @keyframes entra { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-    footer { padding: 22px clamp(20px, 5vw, 64px); border-top: 1px solid #dcdcdc; color: var(--gris); font-size: 14px; font-weight: 500; }
+    footer { text-align: center; padding: 22px clamp(20px, 5vw, 64px); border-top: 1px solid #dcdcdc; color: var(--gris); font-size: 14px; font-weight: 500; }
     footer a { color: var(--tinta); font-weight: 800; text-decoration: none; }
   </style>
 </head>
@@ -51,7 +57,9 @@
       <p class="bajada">Cuenta regresiva hasta la medianoche, en tu hora.</p>
       <div class="contador" aria-live="polite">
         <div class="caja"><b id="h">00</b><small>Horas</small></div>
+        <span class="dos">:</span>
         <div class="caja"><b id="m">00</b><small>Minutos</small></div>
+        <span class="dos">:</span>
         <div class="caja"><b id="s">00</b><small>Segundos</small></div>
       </div>
     </section>
@@ -61,7 +69,7 @@
       <h1>Feliz<span id="anio-feliz">año nuevo</span></h1>
       <p>Gracias a todos por sus buenos deseos y por las palabras que me dejaron por la partida de mi padre. Los quiero a todos.</p>
       <p>Que este año se cumplan los deseos y las metas de todos y todas.</p>
-      <p><b>Que Dios los bendiga.</b></p>
+      <p class="bendiga">Que Dios los bendiga</p>
       <img class="firma" src="firma.png" alt="Eduardo Arroyo">
     </section>
   </main>
@@ -82,7 +90,8 @@
       const falta = Math.max(0, Math.ceil((meta - Date.now()) / 1000));
       document.getElementById('h').textContent = dos(Math.floor(falta / 3600));
       document.getElementById('m').textContent = dos(Math.floor(falta / 60) % 60);
-      document.getElementById('s').textContent = dos(falta % 60);
+      const s = document.getElementById('s'); s.textContent = dos(falta % 60);
+      s.classList.remove('late'); void s.offsetWidth; s.classList.add('late');
       if (falta === 0) { document.body.classList.add('llego'); document.title = '¡Feliz ' + anio + '! · Eduardo Arroyo'; return; }
       setTimeout(tic, 1000 - (Date.now() % 1000) + 5);
     };
