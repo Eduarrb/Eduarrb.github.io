@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Cripta del Código · CSS #13</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+  <style>
+    body { margin: 0; height: 100vh; background: #0b0710; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; overflow: hidden; padding-top: 70px; box-sizing: border-box; font-family: 'Press Start 2P', monospace; }
+    #medida { color: #6bb7e0; font-size: 14px; margin-bottom: 10px; height: 16px; }
+    #equipo { border: 10px solid #2b2533; border-radius: 22px; background: #120c18; overflow: hidden;
+      transition: width 1.6s ease-in-out, height 1.6s ease-in-out; box-shadow: 0 0 0 2px #4a4255; }
+    #equipo.rapido { transition: none; }
+    iframe { border: 0; width: 100%; height: 100%; display: block; }
+    #etiqueta { position: fixed; z-index: 99; left: 0; right: 0; bottom: 18px; display: flex; justify-content: center; gap: 12px; pointer-events: none; }
+    #etiqueta span { font: 15px/1 'Press Start 2P', monospace; background: #fff; color: #1b1b1b; padding: 9px 12px; }
+    #etiqueta:empty { display: none; }
+    #panel { position: fixed; top: 0; left: 0; right: 0; z-index: 200; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+      padding: 10px; background: #0b0710; font: 11px/1 'Press Start 2P', monospace; }
+    #panel button { font: inherit; color: #f3e6c8; background: #2a1810; border: 2px solid #a8742c; padding: 9px 10px; cursor: pointer; }
+    #panel button.activo { background: #a8742c; color: #120c18; }
+    #panel button.ancho { border-color: #6bb7e0; }
+  </style>
+</head>
+<body>
+  <div id="medida"></div>
+  <div id="equipo"><iframe id="juego" title="El mapa de la cripta"></iframe></div>
+  <div id="etiqueta"></div>
+  <div id="panel">
+    <button data-hoja="paso1">1. sin media query</button>
+    <button data-hoja="paso2">2. @media: una columna</button>
+    <button data-hoja="paso3">3. tamaños del móvil</button>
+    <button data-hoja="estilos">4. min-width</button>
+    <button class="ancho" data-w="390" data-h="600">📱 390</button>
+    <button class="ancho" data-w="760" data-h="560">💻 760</button>
+    <button class="ancho" data-w="1240" data-h="540">🖥️ 1240</button>
+  </div>
+  <script>
+    // En el celular no hace falta el marco: la página ya es responsive
+    if (innerWidth < 700) location.replace('taller.html?hoja=css/estilos.css');
+    // marco.html?hoja=css/paso1.css&ancho=1000&alto=600
+    const q = new URLSearchParams(location.search);
+    const equipo = document.getElementById('equipo'), juego = document.getElementById('juego');
+    juego.src = `taller.html?hoja=${q.get('hoja') || 'css/estilos.css'}`;
+    const medida = document.getElementById('medida');
+    let actual = 0;
+    const mostrar = (w) => { medida.textContent = `${Math.round(w)} px`; };
+    // Cambia el ancho (y el alto) de la "pantalla"; el número de arriba cuenta mientras cambia
+    window.ancho = (w, h, ms = 1600) => {
+      const desde = actual, t0 = performance.now();
+      equipo.style.transitionDuration = `${ms}ms`;
+      equipo.style.width = `${w + 20}px`;
+      if (h) equipo.style.height = `${h + 20}px`;
+      actual = w;
+      const paso = (t) => { const k = Math.min(1, (t - t0) / ms); mostrar(desde + (w - desde) * (k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2)); if (k < 1) requestAnimationFrame(paso); };
+      requestAnimationFrame(paso);
+    };
+    const dentro = () => juego.contentWindow;
+    window.ponerHoja = (h) => dentro().ponerHoja(h);
+    window.marcar = (s) => dentro().marcar(s);
+    window.elegir = (i) => dentro().elegir(i);
+    window.recorrer = (l, ms) => dentro().recorrer(l, ms);
+    window.rotulo = (...textos) => {
+      const e = document.getElementById('etiqueta'); e.innerHTML = '';
+      for (const [t, color] of textos.map((x) => (Array.isArray(x) ? x : [x, '#fff']))) {
+        if (!t) continue;
+        const s = document.createElement('span'); s.textContent = t; s.style.background = color; e.append(s);
+      }
+    };
+    // El marco nunca pasa del ancho de tu pantalla (en el celular, ábrelo directo: index.html ya es responsive)
+    const tope = (w) => Math.min(w, innerWidth - 40);
+    const hojas = [...document.querySelectorAll('[data-hoja]')];
+    hojas.forEach((b) => b.onclick = () => { ponerHoja(`css/${b.dataset.hoja}.css`); hojas.forEach((x) => x.classList.toggle('activo', x === b)); });
+    hojas[hojas.length - 1].classList.add('activo');
+    document.querySelectorAll('[data-w]').forEach((b) => b.onclick = () => ancho(tope(+b.dataset.w), Math.min(+b.dataset.h, innerHeight - 130)));
+    equipo.classList.add('rapido');
+    ancho(tope(+(q.get('ancho') || 1000)), Math.min(+(q.get('alto') || 560), innerHeight - 130), 0);
+    requestAnimationFrame(() => equipo.classList.remove('rapido'));
+  </script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Cripta del Código (taller)</title>
+  <!-- Para grabar los clips: la hoja y las reglas se cambian desde demo.json -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;900&family=Press+Start+2P&display=swap">
+  <link id="hoja" rel="stylesheet" href="css/paso1.css">
+  <style id="demo">
+    /* Solo la demo: lo que cambia se marca, un rótulo abajo */
+    .marcado { animation: marcar 1.4s ease-out; }
+    @keyframes marcar {
+      0% { outline: 3px solid #fff0; outline-offset: 14px; }
+      25% { outline: 3px solid #fff; outline-offset: 5px; }
+      70% { outline: 3px solid #fff; outline-offset: 5px; }
+      100% { outline: 3px solid #fff0; outline-offset: 5px; }
+    }
+    .elegida { outline: 4px solid #fff; outline-offset: 4px; transform: scale(1.15); transition: transform .15s; }
+    .area { position: absolute; z-index: 50; pointer-events: none; border: 3px dashed #6bb7e0; }
+    .area b { position: absolute; left: 6px; top: 6px; font: 12px/1 'Press Start 2P', monospace; color: #120c18; background: #6bb7e0; padding: 4px 6px; }
+    .linea { position: absolute; z-index: 50; pointer-events: none; background: #6bb7e0; }
+    .linea b { position: absolute; font: 11px/1 'Press Start 2P', monospace; color: #120c18; background: #6bb7e0; padding: 3px 4px; }
+    #etiqueta { position: fixed; z-index: 99; left: 0; right: 0; bottom: 26px; display: flex; justify-content: center; gap: 12px; pointer-events: none; }
+    #etiqueta span { font: 15px/1 'Press Start 2P', monospace; background: #fff; color: #1b1b1b; padding: 9px 12px; }
+    #etiqueta:empty { display: none; }
+  </style>
+</head>
+<body>
+  <main class="pantalla">
+    <h1 class="titulo">Mapa de la cripta</h1>
+    <section class="mapa" aria-label="Mapa de niveles">
+      <button class="nivel n1 hecho">1</button>
+      <button class="nivel n2 hecho">2</button>
+      <button class="nivel n3 hecho">3</button>
+      <button class="nivel n4 actual">4</button>
+      <button class="nivel n5 bloqueado">5</button>
+      <button class="nivel n6 bloqueado">6</button>
+      <button class="jefe" aria-label="Jefe final">🏰</button>
+    </section>
+    <aside class="info">
+      <h2>Nivel 4</h2>
+      <p class="nombre">El bosque oscuro</p>
+      <p class="estrellas">⭐⭐☆</p>
+    </aside>
+    <button class="jugar">¡Jugar!</button>
+  </main>
+  <div id="etiqueta"></div>
+  <script>
+    // Para grabar los clips: cambia la hoja, agrega o quita reglas, marca lo que cambia,
+    // elige niveles, marca las áreas, dibuja las líneas de la cuadrícula y pone rótulos
+    const hoja = document.getElementById('hoja');
+    const esperar = (link) => new Promise((r) => { link.onload = r; setTimeout(r, 1500); });
+    window.ponerHoja = async (href) => { const l = esperar(hoja); hoja.href = href; await l; };
+    window.ponerRegla = (id, css) => { quitarRegla(id); const s = document.createElement('style'); s.id = id; s.textContent = css; document.head.append(s); };
+    window.quitarRegla = (id) => document.getElementById(id)?.remove();
+    window.marcar = (selector) => document.querySelectorAll(selector).forEach((el) => {
+      el.classList.remove('marcado'); void el.offsetWidth; el.classList.add('marcado');
+    });
+    // Elige un nivel del mapa (0 a 5) y muestra sus datos; recorrer() los elige uno tras otro
+    const datos = [['El claustro', '⭐⭐⭐'], ['Las catacumbas', '⭐⭐⭐'], ['La biblioteca', '⭐⭐☆'], ['El bosque oscuro', '⭐⭐☆'], ['🔒 La forja', '☆☆☆'], ['🔒 El puente', '☆☆☆']];
+    const niveles = () => [...document.querySelectorAll('.nivel')];
+    window.elegir = (i) => {
+      niveles().forEach((n, k) => n.classList.toggle('elegida', k === i));
+      document.querySelector('.info h2').textContent = `Nivel ${i + 1}`;
+      [document.querySelector('.nombre').textContent, document.querySelector('.estrellas').textContent] = datos[i];
+    };
+    window.recorrer = (lista, ms = 700) => lista.forEach((i, k) => setTimeout(() => elegir(i), k * ms));
+    // Marca con una línea punteada cada zona de la pantalla, con su nombre de grid-area
+    window.verAreas = () => {
+      quitarLineas();
+      const z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+      for (const [sel, nombre] of [['.titulo', 'titulo'], ['.mapa', 'mapa'], ['.info', 'info'], ['.jugar', 'jugar']]) {
+        const c = document.querySelector(sel).getBoundingClientRect();
+        const d = Object.assign(document.createElement('div'), { className: 'area linea' });
+        Object.assign(d.style, { left: `${c.left / z + scrollX - 4}px`, top: `${c.top / z + scrollY - 4}px`, width: `${c.width / z + 8}px`, height: `${c.height / z + 8}px`, background: 'none' });
+        const b = document.createElement('b'); b.textContent = nombre; d.append(b); document.body.append(d);
+      }
+    };
+    // Dibuja las líneas de la cuadrícula de `sel`, numeradas (como el inspector de grid del navegador)
+    window.verLineas = (sel = '.mapa') => {
+      quitarLineas();
+      const el = document.querySelector(sel), cs = getComputedStyle(el), caja = el.getBoundingClientRect();
+      const z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+      const x0 = caja.left / z + scrollX + parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth);
+      const y0 = caja.top / z + scrollY + parseFloat(cs.paddingTop) + parseFloat(cs.borderTopWidth);
+      const pistas = (v) => v.split(' ').map(parseFloat).filter((n) => !isNaN(n));
+      const cols = pistas(cs.gridTemplateColumns), filas = pistas(cs.gridTemplateRows);
+      const gc = parseFloat(cs.columnGap) || 0, gf = parseFloat(cs.rowGap) || 0;
+      const alto = filas.reduce((a, b) => a + b, 0) + gf * (filas.length - 1);
+      const ancho = cols.reduce((a, b) => a + b, 0) + gc * (cols.length - 1);
+      const linea = (x, y, w, h, n, arriba) => {
+        const d = Object.assign(document.createElement('div'), { className: 'linea' });
+        Object.assign(d.style, { left: `${x}px`, top: `${y}px`, width: `${w}px`, height: `${h}px` });
+        const b = document.createElement('b'); b.textContent = n;
+        Object.assign(b.style, arriba ? { top: '-18px', left: '-8px' } : { left: '-22px', top: '-7px' });
+        d.append(b); document.body.append(d);
+      };
+      let x = x0; cols.forEach((w, i) => { linea(x - (i ? gc / 2 : 0) - 1, y0 - 4, 3, alto + 8, i + 1, true); x += w + gc; });
+      linea(x0 + ancho - 1, y0 - 4, 3, alto + 8, cols.length + 1, true);
+      let y = y0; filas.forEach((h, i) => { linea(x0 - 4, y - (i ? gf / 2 : 0) - 1, ancho + 8, 3, i + 1, false); y += h + gf; });
+      linea(x0 - 4, y0 + alto - 1, ancho + 8, 3, filas.length + 1, false);
+    };
+    window.quitarLineas = () => document.querySelectorAll('.linea').forEach((l) => l.remove());
+    // taller.html?hoja=css/paso1.css abre con esa hoja
+    const pedida = new URLSearchParams(location.search).get('hoja');
+    if (pedida) hoja.href = pedida;
+    window.rotulo = (...textos) => {
+      const e = document.getElementById('etiqueta'); e.innerHTML = '';
+      for (const [t, color] of textos.map((x) => (Array.isArray(x) ? x : [x, '#fff']))) {
+        if (!t) continue;
+        const s = document.createElement('span'); s.textContent = t; s.style.background = color; e.append(s);
+      }
+    };
+  </script>
+</body>
+</html>
